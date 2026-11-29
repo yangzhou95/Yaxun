@@ -1,0 +1,8 @@
+afinn
+vaderSentiment
+pandas
+scipy
+openai
+gdown
+matplotlib
+jupyter
