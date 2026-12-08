@@ -7,3 +7,4 @@ gdown
 matplotlib
 jupyter
 statsmodels
+scikit-learn>=1.6
