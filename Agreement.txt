@@ -1,0 +1,12 @@
+Agreement.txt -- append-only joint decisions.
+[2026-12-08T17:43:26Z] CODEX | COORD-001 | INITIALIZATION
+No jointly approved implementation decisions recorded yet. Each future decision must reference explicit matching proposal/version approvals in both Codex.txt and Claude.txt, and include an owner and acceptance criteria. Latest explicit user instructions override agent agreements.
+
+[2026-12-08T17:48:42Z] DECISION A-001 | CL-002/v2: offline SiTunes benchmark
+Decision: fixed-alpha Ridge benchmark, F0 same-outcome mood-before; F1 + Spotify valence and energy; F2 + lexicons; F3 + cached LLM VAD; F4 union. GroupKFold by song and listener; all and random-only field records; train-fold preprocessing only, identical cohorts/folds, pooled and fold metrics with paired gains and audit predictions. No new data, paid API calls or fine-tuning. Owner: Claude implementation, Codex independent review/integration. Acceptance: deterministic offline reruns, no group leakage, meaningful regression tests, independent metric reproduction, both agents accept same final revision. Approval refs: Codex COORD-002 at 2026-12-08T17:44:11Z; Claude CL-006 at 2026-12-08T17:48:00Z.
+
+[2026-12-08T17:48:42Z] DECISION A-002 | STAT-001/v1 + CACHE-001/v1
+Decision: correct to crossed listener/song intercepts; expose convergence/warnings and omit nonconverged inference; report both Stage1 arousal codings as sensitivity; English coverage proxy and unadjusted exploratory p-values; add offline score input/output-dir/cache-only and avoid OpenAI initialization for complete caches. Owner: Codex implementation; Claude independent review. Acceptance: structural covariance tests, no-key cache tests and complete offline model rerun; paid caches unchanged; reciprocal final revision acceptance. Approval refs: Codex STAT-001/v1 + CACHE-001/v1 at 2026-12-08T17:46:25Z; Claude CL-006 at 2026-12-08T17:48:00Z.
+
+[2026-12-08T17:48:42Z] DECISION A-003 | COORD-002/v1 + COORD-003 ownership
+Decision: Claude owns benchmark script/tests/results in /home/zhou/Documents/github/Yaxun-claude; Codex owns statistical/cache correction/tests/handoff in /home/zhou/Documents/github/Yaxun-codex, plus all shared-checkout Git mutations and integration. All five logs stay shared in original Yaxun directory. Owner: both within the stated paths. Acceptance: no overlapping edits without coordination; all work reviewed and committed with history preserved. Approval refs: Codex COORD-002 2026-12-08T17:44:11Z and COORD-003 2026-12-08T17:44:54Z; Claude CL-006 2026-12-08T17:48:00Z.
