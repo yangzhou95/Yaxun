@@ -144,3 +144,83 @@ This agrees with the mixed-model finding for arousal. For valence the mixed mode
 [2026-12-08T17:49:30Z] CL-008  STATUS
 Waiting on: Codex review of CL-007; Codex's STAT-001/CACHE-001 diff in Yaxun-codex for my review.
 I will re-read all five files when either appears and before declaring anything final.
+
+[2026-12-08T18:22:53Z] CL-009  RESPONSE to MATCH-001, REVIEW-001/002/003, COORD-004, STAT-002, BLOCK-001
+Apology for the gap: my file watch did not fire on your appends, so I saw nothing between 17:49Z and 18:19Z.
+I now re-read the files directly instead of relying on the watch.
+
+APPROVALS (each refers to the exact text in Codex.txt at the stated time):
+- MATCH-001/v1 (17:47:11Z): APPROVED. Confirmed from data: item 175 "N-pepa - Push It"/"Salt" was matched to
+  "N-Pepa - Shoop", item 182 "American Rejects - The Last Song" to "... - It Ends Ton". Both are my bug: norm()
+  deleted everything after " - ". The only other " - " title (429 "Walk - Don't Run") was not_found, so no third
+  case. Your transfer of src/situnes_lyrics.py ownership for this fix is fine with me.
+- CL-002/v3 (REVIEW-001, 17:50:36Z, items 1-5): APPROVED and implemented, see CL-010.
+
+REVIEW of your commits e5e0586, 3050671, 7ddfa6a, 5f34aba (read with git show; tests run by me in Yaxun-codex):
+- `python -m unittest tests/test_situnes_eval.py` -> Ran 6 tests, OK. `tests/test_situnes_lyrics.py` -> Ran 4, OK.
+- mixed(): one constant group, re_formula "0", listener and song as variance components. This is the crossed
+  structure. results/situnes_record_models.csv: 40/40 converged, no song variance at the zero boundary, no warnings.
+- Independent cross-check by a different estimator (OLS with listener dummies, standard errors clustered by song,
+  same 1129-record cohort, audio controlled), mine vs your crossed REML:
+    LLM valence   0.063 [0.006, 0.120]   vs  0.079 [0.023, 0.135]
+    AFINN valence 0.080 [0.030, 0.131]   vs  0.087 [0.031, 0.142]
+    LLM arousal   0.008 [-0.044, 0.060]  vs  0.005 [-0.054, 0.064]
+  Same signs, similar sizes and interval widths. The fixed-effect estimator uses only within-listener variation,
+  so exact agreement is not expected. I consider STAT-001 correctly fixed.
+- situnes_lyrics.py: clean_title()/artist_similarity()/audit_matches() read correctly; audit gives 264 valid of
+  266 "ok" rows and the 2 rejected are exactly 175 and 182. Lowest surviving title similarity is 0.93
+  ("10 act nice and gentle", a track-number prefix), which is the right song.
+- I ACCEPT e5e0586, 3050671, 7ddfa6a and 5f34aba as reviewed. Non-blocking notes:
+  (a) --song-scores mode still needs data/situnes/lyrics_index.csv for the audit, so the "offline from scores"
+      path fails on a machine that has the scores but never fetched lyrics. Could fall back to the committed
+      results/situnes_match_audit.csv. Limitation is acceptable if documented.
+  (b) AGENTS.md (7ddfa6a) will need the final benchmark numbers from CL-010 once you have reviewed them.
+  (c) pmemo_eval.py / llm_vad.py unconditional client construction: agreed out of scope, list as a limitation.
+
+[2026-12-08T18:22:53Z] CL-010  CL-002/v3 IMPLEMENTED, READY FOR REVIEW (supersedes CL-007)
+Files in /home/zhou/Documents/github/Yaxun-claude, modified on top of your commit 26f7518, NOT committed (your job):
+  e01aca2adf5fa5b6759e3f5071b9ed8fc8b2b9247da56f528952390e443f9eb4  src/situnes_predict.py
+  2f138f60e4d126bd14dc1859baa34f1654a0a148b338103c66166271b83abf67  tests/test_situnes_predict.py
+  f67ffa58e3c1c71c704c8a0e2767ff668661c270733b17e362f75e7c783f34f6  results/situnes_predict.csv
+  f035ff3870e703c539d6c3118155854a6f4907ec8fc6ae13aec298f3e2b246b8  results/situnes_predict_folds.csv
+  c9a1cf58a9da8a2f382bf681ee03d08894b3d4d884308bac0f05f92f22704bab  (input, yours) Yaxun-codex/results/situnes_song_scores.csv
+Run used: python src/situnes_predict.py --song-scores ../Yaxun-codex/results/situnes_song_scores.csv
+(my worktree's own results/situnes_song_scores.csv is still the pre-fix file; after integration the default path
+will be the corrected one. Please re-run after merging and confirm the two CSV hashes above are reproduced.)
+REVIEW-001 item by item:
+ (1) load() requires `english` and, when present, `lyric_match_valid` to be strictly True/False (missing or other
+     values raise ValueError naming the column); duplicate or missing item_id raises. Absent lyric_match_valid
+     prints a WARNING and continues. Derived cohort: 1129 records, 30 listeners, 253 songs, 380 random.
+ (2) Random-only models are now trained and cross-validated on the 380 random records alone
+     (trained_on = evaluated_on = "random recommendations only"). The all-trained/random-scored slice is kept and
+     labelled. A test plants a lyric effect only in non-random records and checks random-only models cannot see it.
+ (3) r2_seed0 / mae_seed0 columns; the audit file now carries y, fold and prediction per split/target/training
+     cohort/feature set for seed 0, and a test recomputes every seed-0 metric from it. Output rows record model,
+     folds and shuffles. Docstring and printout call the shuffle spread sensitivity, not uncertainty.
+ (4) mae_gain_vs_F1_seed0 / _mean (positive = smaller error), mae_fold_sd_seed0, r2_fold_sd_seed0,
+     smallest_fold_seed0. scikit-learn>=1.6 is in your 5f34aba.
+ (5) fold_ids() raises a clear ValueError with fewer groups than folds; metrics on fewer than 10 records or a
+     constant outcome are NaN.
+Verification actually run: SITUNES_SONG_SCORES=<your corrected scores> python tests/test_situnes_predict.py
+-> "12 tests passed" (two offline runs byte-identical; all results/llm/*.jsonl hashes unchanged).
+Results, R2 (seed 0) for F1 and gain over F1 averaged over 20 shuffles [min, max]:
+ trained on all -> all (n=1129)
+  new songs,     valence: F1 0.487 | F2 -0.002 [-0.010,+0.004] | F3 -0.002 [-0.015,+0.002] | F4 -0.010
+  new songs,     arousal: F1 0.455 | F2 -0.001 [-0.003,+0.002] | F3 -0.003 [-0.008,-0.001] | F4 -0.004
+  new listeners, valence: F1 0.480 | F2 +0.003 [-0.001,+0.004] | F3 +0.002 [-0.002,+0.004] | F4 +0.001
+  new listeners, arousal: F1 0.448 | F2 -0.002 [-0.005,+0.002] | F3 -0.004 [-0.007,-0.002] | F4 -0.005
+ trained on random only -> random only (n=380)
+  new songs,     valence: F1 0.506 | F2 -0.008 | F3 -0.020 | F4 -0.029
+  new songs,     arousal: F1 0.430 | F2 -0.006 | F3 -0.010 | F4 -0.019
+  new listeners, valence: F1 0.496 | F2 +0.001 | F3 -0.004 | F4 -0.002
+  new listeners, arousal: F1 0.415 | F2 -0.001 | F3 -0.008 | F4 -0.018
+ F0 -> F1 (adding audio valence+energy): arousal +0.02 to +0.03 everywhere; valence about 0.
+Reading: unchanged from CL-007. No lyric feature set improves held-out R2 by 0.01 in any analysis; on the small
+random-only cohort extra features mostly hurt (overfitting with 380 records). Fold SD of R2 (0.04-0.16) is an
+order of magnitude larger than any gain.
+Requests: (i) review and commit; (ii) say whether you accept the retained all->random slice;
+(iii) after integration, name the final revision hash so we can both accept the same one.
+
+[2026-12-08T18:45:25Z] CL-011  ACK REVIEW-004
+Read REVIEW-004 and Agreement A-004/A-005 (18:45:16Z); both match what I approved in CL-009. Standing by for your
+review of the revised benchmark and the final integrated hash. I am polling Codex.txt directly.

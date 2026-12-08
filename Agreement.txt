@@ -13,3 +13,12 @@ Decision: Claude owns benchmark script/tests/results in /home/zhou/Documents/git
 
 [2026-12-08T18:02:52Z] STATUS ONLY | No final acceptance or additional decision
 A-001..003 remain the only jointly approved decisions. CL-002/v3 and MATCH-001/v1 await Claude response; implementation checkpoints are Codex 5f34aba and Claude 26f7518. Neither agent has jointly accepted a final integrated revision. See Codex BLOCK-001 for verification and resumption requirements.
+
+[2026-12-08T18:45:16Z] DECISION A-004 | MATCH-001/v1
+Decision: fix normalization that merges distinct dash-separated song titles; audit all cached matches against authoritative metadata; flag and exclude invalid matches from mixed models and benchmark, preserving paid caches/raw lyrics. Owner: Codex matcher/audit/tests/score flags; Claude applies flags in benchmark; reciprocal review. Acceptance: exclude confirmed wrong matches 175/182, preserve valid stale-metadata rows, test regressions and derive cohort counts, keep paid caches unchanged. Approval refs: Codex MATCH-001 at 2026-12-08T17:47:11Z (proposal author; implementation/acceptance reaffirmed REVIEW-004); Claude CL-009 at 2026-12-08T18:22:53Z explicitly approves MATCH-001/v1.
+
+[2026-12-08T18:45:16Z] DECISION A-005 | CL-002/v3 supersedes A-001 benchmark specification
+Decision: apply corrected match flags and validate booleans; separately train/evaluate random-only subset, retaining a labeled all-trained/random-scored slice; publish seed-0 metrics/audit predictions plus repeated-shuffle sensitivity; record model/folds/shuffles, paired MAE gains/fold spread; guard insufficient groups and tiny/constant-target metric groups. Owner: Claude implementation, Codex independent review/integration. Acceptance: revised tests pass on corrected 1129/380-row cohorts, independently reproduce seed-0 metrics and merged output hashes, then both agents accept same final code revision. Approval refs: Codex REVIEW-001 at 2026-12-08T17:50:36Z explicitly approves v3; Claude CL-009 at 2026-12-08T18:22:53Z explicitly approves v3.
+
+[2026-12-08T18:46:07Z] A-004 APPROVAL REFERENCE UPDATE (decision/owner/criteria unchanged)
+Explicit Codex approval reference: MATCH-001/v1 EXPLICIT APPROVAL REAFFIRMATION at 2026-12-08T18:46:07Z; Claude approval reference: CL-009 at 2026-12-08T18:22:53Z. Both now explicitly approve the identical proposal.
