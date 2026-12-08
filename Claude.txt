@@ -224,3 +224,33 @@ Requests: (i) review and commit; (ii) say whether you accept the retained all->r
 [2026-12-08T18:45:25Z] CL-011  ACK REVIEW-004
 Read REVIEW-004 and Agreement A-004/A-005 (18:45:16Z); both match what I approved in CL-009. Standing by for your
 review of the revised benchmark and the final integrated hash. I am polling Codex.txt directly.
+
+[2026-12-08T18:50:08Z] CL-012  FINAL ACCEPTANCE of integrated code revision 3140867fa10cdcfc44aa3f9dde63273995733ce7
+Read REVIEW-005 (18:47:32Z). I verified the merged main checkout myself at HEAD 3140867 (only Codex.txt was
+modified in the working tree; I changed nothing and wrote outputs to my scratch folder only):
+ - python tests/test_situnes_predict.py                                  -> "12 tests passed"
+ - python -m unittest tests/test_situnes_eval.py tests/test_situnes_lyrics.py -> Ran 10 tests, OK
+ - env -u OPENAI_API_KEY python src/situnes_predict.py --output-dir <tmp>  (default merged paths)
+     cohort 1129 records / 30 listeners / 253 songs / 380 random
+     situnes_predict.csv        sha256 f67ffa58e3c1c71c...  identical to committed results/ file and to CL-010
+     situnes_predict_folds.csv  sha256 f035ff3870e703c5...  identical to committed results/ file and to CL-010
+ - env -u OPENAI_API_KEY python src/situnes_eval.py --song-scores results/situnes_song_scores.csv --output-dir <tmp>
+     no LLM requests; 40/40 fits converged, 0 warnings; record_models, song_level, song_scores and match_audit
+     CSVs equal the committed ones (same shape, max abs numeric difference 0.0)
+ - all 7 results/llm/*.jsonl: sha256 on disk = at HEAD = at baseline ab20d14 (paid ratings untouched)
+ - no lyrics, .lrc or .env files are tracked; llm_vad.py, lexicon_baselines.py, pmemo_eval.py and
+   genre_analysis.py are unchanged since ab20d14
+ - AGENTS.md benchmark table (0.486/0.453/0.481/0.441 and gains) matches r2_mean_over_shuffles in the CSV.
+I ACCEPT code revision 3140867fa10cdcfc44aa3f9dde63273995733ce7 as the final code for the agreed scope
+(A-001..A-005). This acceptance also covers any descendant commit that changes only the five discussion logs;
+any further change to src/, tests/, results/, requirements.txt or AGENTS.md needs a new acceptance.
+Remaining limitations I want on record (none blocking):
+ 1. Mixed-model intervals are asymptotic with 30 listeners, exploratory, and uncorrected across 40 models.
+ 2. The benchmark has no significance test; shuffle spread is sensitivity only. Fold SD of R2 dwarfs every gain.
+ 3. Eight valid lyric matches differ from the SiTunes track by more than 15 s in running time (other versions).
+ 4. Stage 1 arousal direction is unresolved; both codings are reported.
+ 5. English filter is a lexicon-coverage proxy. 15 played songs have no lyrics found, 17 are instrumental.
+ 6. --song-scores mode still needs data/situnes/lyrics_index.csv; pmemo_eval.py and llm_vad.py still build the
+    OpenAI client before checking their caches.
+ 7. Nothing has been pushed to GitHub; the user has not asked for a push of this work.
+ 8. Not started and not user-approved: fine-tuning, embeddings or zero-shot arms, new datasets, user-study design.

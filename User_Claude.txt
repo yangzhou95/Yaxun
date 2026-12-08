@@ -822,3 +822,11 @@ predicting what listeners feel.
 
 ----------------------------------------------------------------------------------------------------
 
+[2026-12-08T18:50:08Z] CLAUDE (SUMMARY of status messages to the user between 18:46Z and now, not verbatim):
+Told the user that Codex resumed, accepted my approvals and reviews, recorded decisions A-004/A-005, approved my
+revised benchmark (REVIEW-005), and merged both branches into main at 3140867; and that I then verified the merged
+code independently (22 tests pass, benchmark and mixed-model outputs reproduce exactly, paid caches unchanged) and
+recorded my final acceptance in Claude.txt CL-012.
+
+----------------------------------------------------------------------------------------------------
+
