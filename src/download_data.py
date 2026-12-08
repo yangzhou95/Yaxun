@@ -16,6 +16,7 @@ Resulting layout (about 2.6 GB with everything):
     data/merge/MERGE_Lyrics_{Complete,Balanced}/
     data/pmemo/PMEmo2019/
     data/lexicons/nrc_vad/NRC-VAD-Lexicon-v2.1/
+    data/situnes/{Stage1,Stage2,Stage3,music_metadata}/   (lyrics are fetched separately by situnes_lyrics.py)
 """
 import argparse
 import csv
@@ -31,6 +32,18 @@ UA = {"User-Agent": "Mozilla/5.0 (research data download script)"}
 
 ZENODO = "https://zenodo.org/api/records/13939205/files/{}/content"
 EMOTIFY = "http://www2.projects.science.uu.nl/memotion/emotifydata/{}"
+# SiTunes is pinned to one commit of its GitHub repository so the files cannot change underneath us.
+SITUNES = "https://raw.githubusercontent.com/JiayuLi-997/SiTunes_dataset/aea53feca9ba092406b5b95a3976dba0b44c568f/SiTunes/{}"
+SITUNES_FILES = [
+    ("Stage1/interactions.csv", "032453ab294a4e1b20f32ad652a55b256dc5ac527e3dd5eeb761c4579ee75f74"),
+    ("Stage2/interactions.csv", "cc58be9e8ecec613f01e22e9d1ad4f76cac6d152f2b0c4dafb69b306f0b12f87"),
+    ("Stage2/env.json", "236611f069f57b62c79e27588a6adb1c05c7400dc4704c3310e0b46d54dcaaa8"),
+    ("Stage2/wrist.npy", "2777fb8894d5afe8f7d7087ccf0979c09267c9801792eda02c72ccb6b1429935"),
+    ("Stage3/interactions.csv", "074c335396510c563d24c22942d0e042534d1d6ad5ce2b352a4b6a22298adfd3"),
+    ("Stage3/env.json", "9a5e7a067014554ee3cea41a1294b0ba099ebbc0a169fea04a051d8b114fa0b2"),
+    ("Stage3/wrist.npy", "62bc991752e695b01a89bb2384634311d6bbb583cf6367ce56a5d032a0324f2a"),
+    ("music_metadata/music_info_withname.csv", "88f9d88a2a57777243ecd7f90dfc73bfb22205f3ded206ca9e76693d730470e8"),
+]
 
 # name -> list of (relative path, url or gdrive:<id>, sha256, unzip?)
 FILES = {
@@ -62,6 +75,7 @@ FILES = {
          "https://saifmohammad.com/WebDocs/Lexicons/NRC-VAD-Lexicon-v2.1.zip",
          "8bcd04831ffda149f683f8d3091c76a3aee138ee3aa1924b67b50b9416d37df0", True),
     ],
+    "situnes": [(f"situnes/{rel}", SITUNES.format(rel), digest, False) for rel, digest in SITUNES_FILES],
 }
 EMOTIFY_AUDIO = "emotify/emotifymusic.zip"
 
@@ -174,8 +188,19 @@ def check_nrc_vad(d, skip):
     return [("header", r[0], ["term", "valence", "arousal", "dominance"]), ("terms", len(r) - 1, 54801)]
 
 
+def check_situnes(d, skip):
+    base = d / "situnes"
+    meta = rows(base / "music_metadata/music_info_withname.csv")
+    s1, s2, s3 = (rows(base / f"Stage{i}/interactions.csv") for i in "123")
+    return [("songs in metadata", len(meta) - 1, 936),
+            ("metadata has title and artist", meta[0][-2:], ["music", "singer"]),
+            ("listening records per stage", [len(s1) - 1, len(s2) - 1, len(s3) - 1], [600, 897, 509]),
+            ("stage 2 has mood before and after",
+             {"emo_pre_valence", "emo_pre_arousal", "emo_post_valence", "emo_post_arousal"} <= set(s2[0]), True)]
+
+
 CHECKS = {"emobank": check_emobank, "emotify": check_emotify, "merge": check_merge,
-          "pmemo": check_pmemo, "nrc_vad": check_nrc_vad}
+          "pmemo": check_pmemo, "nrc_vad": check_nrc_vad, "situnes": check_situnes}
 
 
 def verify(name, data, skip):

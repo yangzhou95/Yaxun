@@ -1,0 +1,41 @@
+setting,n_songs,predictor,target,pearson_r,p,spearman_rho
+"lab (stage 1, arousal sign flipped), 20+ raters",17,AFINN valence,felt_valence,0.44022251341015345,0.07698904880541209,0.22303921568627455
+"lab (stage 1, arousal sign flipped), 20+ raters",17,AFINN valence,felt_arousal,-0.35800765937238155,0.15825888500797966,-0.3970588235294118
+"lab (stage 1, arousal sign flipped), 20+ raters",17,VADER valence,felt_valence,0.2527142802671839,0.32777290805298415,0.07107843137254903
+"lab (stage 1, arousal sign flipped), 20+ raters",17,VADER valence,felt_arousal,-0.23164014436573097,0.3710094103260194,-0.09803921568627452
+"lab (stage 1, arousal sign flipped), 20+ raters",17,NRC-VAD valence,felt_valence,0.3334197123254746,0.1909355660229307,0.16666666666666669
+"lab (stage 1, arousal sign flipped), 20+ raters",17,NRC-VAD valence,felt_arousal,-0.39954297632034114,0.11208535385778075,-0.34803921568627455
+"lab (stage 1, arousal sign flipped), 20+ raters",17,LLM valence,felt_valence,0.2846481962656134,0.26814457423436133,0.264291352499144
+"lab (stage 1, arousal sign flipped), 20+ raters",17,LLM valence,felt_arousal,-0.40695971567692724,0.1049730826945309,-0.460973289242693
+"lab (stage 1, arousal sign flipped), 20+ raters",17,NRC-VAD arousal,felt_valence,-0.21028300365879926,0.4178845388750876,-0.17401960784313728
+"lab (stage 1, arousal sign flipped), 20+ raters",17,NRC-VAD arousal,felt_arousal,0.3377961790423305,0.18481839417936108,0.4191176470588236
+"lab (stage 1, arousal sign flipped), 20+ raters",17,LLM arousal,felt_valence,-0.07093939581818365,0.7867355541174347,-0.15242850097625046
+"lab (stage 1, arousal sign flipped), 20+ raters",17,LLM arousal,felt_arousal,0.5470686565055293,0.023042879634219547,0.5777531891841752
+"lab (stage 1, arousal sign flipped), 20+ raters",17,NRC-VAD dominance,felt_valence,-0.3349448892711165,0.1887888155343635,-0.19117647058823534
+"lab (stage 1, arousal sign flipped), 20+ raters",17,NRC-VAD dominance,felt_arousal,-0.39789790601032793,0.11370785837506381,-0.31617647058823534
+"lab (stage 1, arousal sign flipped), 20+ raters",17,LLM dominance,felt_valence,0.037635018631483774,0.8859715549692329,0.07120945163373797
+"lab (stage 1, arousal sign flipped), 20+ raters",17,LLM dominance,felt_arousal,-0.1648088935300049,0.5273141991093102,-0.18293462574874064
+"lab (stage 1, arousal sign flipped), 20+ raters",17,Audio valence (Spotify),felt_valence,0.4457048140352107,0.07296064091325126,0.44852941176470595
+"lab (stage 1, arousal sign flipped), 20+ raters",17,Audio valence (Spotify),felt_arousal,0.18860718891362682,0.46847635646790187,0.06372549019607844
+"lab (stage 1, arousal sign flipped), 20+ raters",17,Audio energy (Spotify),felt_valence,-0.08143102489267469,0.7560355181403072,-0.03431372549019608
+"lab (stage 1, arousal sign flipped), 20+ raters",17,Audio energy (Spotify),felt_arousal,0.7996601552669883,0.00011680562022053664,0.8455882352941178
+"field (stages 2-3), 5+ plays",78,AFINN valence,felt_valence,0.2602179881895049,0.021398970531077127,0.2671354142243152
+"field (stages 2-3), 5+ plays",78,AFINN valence,felt_arousal,-0.059846392039722335,0.6027273586728961,-0.055579442601584234
+"field (stages 2-3), 5+ plays",78,VADER valence,felt_valence,0.2553190714844447,0.024067939863861826,0.23074393960469908
+"field (stages 2-3), 5+ plays",78,VADER valence,felt_arousal,-0.07321063365942479,0.5241278522471783,-0.06025619949670581
+"field (stages 2-3), 5+ plays",78,NRC-VAD valence,felt_valence,0.13680112501739292,0.23235561787832087,0.2319326243376876
+"field (stages 2-3), 5+ plays",78,NRC-VAD valence,felt_arousal,-0.15740596310259303,0.16872132425240666,-0.1875213394200736
+"field (stages 2-3), 5+ plays",78,LLM valence,felt_valence,0.18563880762405377,0.1036892364344925,0.13192413338277675
+"field (stages 2-3), 5+ plays",78,LLM valence,felt_arousal,-0.022082397142714413,0.8478196749725277,-0.013604082501498057
+"field (stages 2-3), 5+ plays",78,NRC-VAD arousal,felt_valence,-0.08075534132872451,0.4821516390281341,-0.13208310676665105
+"field (stages 2-3), 5+ plays",78,NRC-VAD arousal,felt_arousal,0.1968235235614495,0.08413678734166258,0.26177619848505923
+"field (stages 2-3), 5+ plays",78,LLM arousal,felt_valence,-0.12730153792590643,0.26671007741592095,-0.21697124360319456
+"field (stages 2-3), 5+ plays",78,LLM arousal,felt_arousal,0.4438304756904632,4.699217521477436e-05,0.48397383095972446
+"field (stages 2-3), 5+ plays",78,NRC-VAD dominance,felt_valence,0.03244555690282176,0.7779440903386883,0.036431922507871875
+"field (stages 2-3), 5+ plays",78,NRC-VAD dominance,felt_arousal,-0.07071021242791325,0.5384332659812795,-0.07087848860000757
+"field (stages 2-3), 5+ plays",78,LLM dominance,felt_valence,-0.09236809337946224,0.4212100293596053,-0.10894760948610308
+"field (stages 2-3), 5+ plays",78,LLM dominance,felt_arousal,0.20018425653007704,0.07887182666030204,0.225625678778966
+"field (stages 2-3), 5+ plays",78,Audio valence (Spotify),felt_valence,0.026501882133905624,0.8178432579904462,0.010710943626137786
+"field (stages 2-3), 5+ plays",78,Audio valence (Spotify),felt_arousal,0.3296784535736348,0.0032034385961068534,0.31337413695315286
+"field (stages 2-3), 5+ plays",78,Audio energy (Spotify),felt_valence,-0.10282242592939324,0.3703493681927214,-0.13355337207250914
+"field (stages 2-3), 5+ plays",78,Audio energy (Spotify),felt_arousal,0.5503615303562822,1.7894430423394164e-07,0.5389936392836364
