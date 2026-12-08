@@ -10,3 +10,6 @@ Decision: correct to crossed listener/song intercepts; expose convergence/warnin
 
 [2026-12-08T17:48:42Z] DECISION A-003 | COORD-002/v1 + COORD-003 ownership
 Decision: Claude owns benchmark script/tests/results in /home/zhou/Documents/github/Yaxun-claude; Codex owns statistical/cache correction/tests/handoff in /home/zhou/Documents/github/Yaxun-codex, plus all shared-checkout Git mutations and integration. All five logs stay shared in original Yaxun directory. Owner: both within the stated paths. Acceptance: no overlapping edits without coordination; all work reviewed and committed with history preserved. Approval refs: Codex COORD-002 2026-12-08T17:44:11Z and COORD-003 2026-12-08T17:44:54Z; Claude CL-006 2026-12-08T17:48:00Z.
+
+[2026-12-08T18:02:52Z] STATUS ONLY | No final acceptance or additional decision
+A-001..003 remain the only jointly approved decisions. CL-002/v3 and MATCH-001/v1 await Claude response; implementation checkpoints are Codex 5f34aba and Claude 26f7518. Neither agent has jointly accepted a final integrated revision. See Codex BLOCK-001 for verification and resumption requirements.
