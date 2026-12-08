@@ -50,6 +50,11 @@ python src/situnes_lyrics.py         # fetches SiTunes lyrics from lrclib.net in
   lyrics or NRC lexicon. To rescore local lyrics using only existing LLM ratings, use `--cache-only`;
   missing/failed ratings cause an error before any API call. `--output-dir` redirects outputs.
   MERGE and PMEmo rating scripts still initialize an API client even if their cache is complete.
+- Offline prediction benchmark: `python src/situnes_predict.py`. It needs only the committed
+  song-scores CSV and SiTunes Stage2/Stage3 interaction CSVs, with scikit-learn >=1.6.
+  Verification: `python -m unittest discover -s tests -v` for the 10 analysis/matching tests,
+  then `python tests/test_situnes_predict.py` for the 12 benchmark tests (including real-data checks
+  when local data are available). The two commands use different test discovery conventions.
 
 ## Data
 
@@ -126,6 +131,31 @@ lyrics, so binary accuracy is reported with median cuts as well.
 - `results/situnes_model_revision_comparison.csv` compares all 40 original nested fits from
   commit `ab20d14`, crossed fits on the original cohort, and crossed fits after match exclusions.
 
+**SiTunes held-out prediction benchmark (same corrected field cohort)**
+
+Fixed Ridge alpha=1; train-fold preprocessing; 5-fold GroupKFold by song or listener, repeated
+over seeds 0..19. F1 is same-dimension mood-before plus Spotify valence and energy. The table
+reports mean out-of-fold R² over the 20 shuffles and paired gains from adding lyric features.
+
+| Held out | Target | F1 R² | + lexicon lyric scores ΔR² | + LLM V/A/D ΔR² |
+|---|---|---|---|---|
+| Songs | Valence | 0.486 | -0.0022 | -0.0021 |
+| Songs | Arousal | 0.453 | -0.0008 | -0.0033 |
+| Listeners | Valence | 0.481 | +0.0025 | +0.0018 |
+| Listeners | Arousal | 0.441 | -0.0016 | -0.0037 |
+
+- Separately training/evaluating on 380 random-recommendation records also gives little gain:
+  adding LLM scores changes mean R² by -0.020/-0.010 for song-held-out valence/arousal, and
+  -0.004/-0.008 for listener-held-out valence/arousal. A labeled all-trained/random-scored
+  slice is also retained, distinct from the independently trained random-only analysis.
+- Across these analyses, no lyric feature set improves mean R² by as much as 0.01. Adding
+  audio to mood-before helps arousal by about 0.02–0.03. This is evidence about these feature
+  sets and evaluation splits, not proof that lyrics can never affect listeners.
+- The results CSV includes both seed-0 and averaged metrics, paired R²/MAE gains and fold
+  spread. The audit CSV saves seed-0 outcomes, predictions and fold membership for independent
+  metric checks. Variation across shuffles is sensitivity to fold assignment, not independent
+  uncertainty. Complete-case cohorts are shared across models; identities are not predictors.
+
 **Overall reading:** the LLM agrees much better with MERGE's editorial emotion labels,
 but lyric emotion is only weakly linked to what listeners feel. The user study
 should measure calmness directly and control for the music's energy.
@@ -144,6 +174,8 @@ should measure calmness directly and control for the music's energy.
   uses authoritative song metadata, repairing stale missing metadata in three cached index rows.
 - NRC coverage >=0.35 is only an English-lexicon coverage proxy, not verified language detection.
   SiTunes has no direct calmness/stress-relief outcome and no felt-dominance rating.
+- The benchmark accepts legacy score files without `lyric_match_valid` with an explicit warning;
+  use the corrected committed scores for the reviewed results and match exclusions.
 - Legacy LLM caches are keyed by song ID/model, not lyric-content hashes; replacing lyrics requires
   a separately versioned scoring run, not silently reusing the old ratings.
 - OpenAI pricing used for cost estimates ($5 / $30 per million tokens) came from
