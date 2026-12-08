@@ -16,9 +16,18 @@ Model: ridge regression with fixed alpha = 1 (nothing is tuned). Median imputati
 fitted on the training fold only. Listener and song identities are never used as predictors.
 Holding out: 5-fold GroupKFold by song (item_id) and by listener (user_id), repeated over SEEDS
 shuffles. Every feature set uses the same records and the same folds, so gains over F1 are paired.
+Songs must pass the English-lexicon coverage proxy (`english`) and, when the column is present,
+the lyric-match audit (`lyric_match_valid`).
+Three analyses per split and target (columns trained_on / evaluated_on):
+  all field records -> all field records
+  all field records -> random recommendations only   (the same predictions, scored on that subset)
+  random recommendations only -> random recommendations only   (trained and cross-validated on that subset alone)
 Outputs (in --output-dir):
-  situnes_predict.csv        one row per split x target x feature set x evaluation subset
-  situnes_predict_folds.csv  fold membership and out-of-fold predictions for the first shuffle
+  situnes_predict.csv        one row per split x target x analysis x feature set
+  situnes_predict_folds.csv  fold membership and out-of-fold predictions for the first shuffle (seed 0);
+                             the *_seed0 columns of situnes_predict.csv can be recomputed exactly from it
+The spread over shuffles shows sensitivity to how folds were drawn. It is not an independent
+estimate of uncertainty: every shuffle reuses the same records.
 """
 import argparse
 from pathlib import Path
@@ -34,6 +43,8 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDS, SEEDS, ALPHA = 5, 20, 1.0
+MIN_EVAL = 10  # fewer scored records than this gives NaN instead of an unstable metric
+ALL, RANDOM = "all field records", "random recommendations only"
 RANDOM_REC = ("Rand", "Random")  # rec_type values for random recommendations in stages 2 and 3
 
 TARGETS = {"valence": ("emo_post_valence", "emo_pre_valence"), "arousal": ("emo_post_arousal", "emo_pre_arousal")}
@@ -52,13 +63,25 @@ def feature_sets(pre):
             "X1 +extra acoustic": [pre] + AUDIO + EXTRA_AUDIO}
 
 
+def strict_bool(col, name):
+    """A flag column as booleans; missing values or anything other than True/False is an error."""
+    if col.isna().any() or not col.isin([True, False]).all():
+        raise ValueError(f"column {name!r} must contain only True/False")
+    return col.astype(bool)
+
+
 def load(song_scores, data_dir):
     """Field listening records joined to song features. One cohort for every model: complete on
     outcomes, mood before, ids and all song features."""
     songs = pd.read_csv(song_scores)
-    songs = songs[songs["english"].astype(bool)]
-    if songs["item_id"].duplicated().any():
-        raise ValueError("song score file has duplicate item_id rows")
+    if songs["item_id"].isna().any() or songs["item_id"].duplicated().any():
+        raise ValueError("song score file must have exactly one non-missing item_id per song")
+    keep = strict_bool(songs["english"], "english")
+    if "lyric_match_valid" in songs:
+        keep &= strict_bool(songs["lyric_match_valid"], "lyric_match_valid")
+    else:
+        print("WARNING: song scores have no lyric_match_valid column; wrong-song matches are not excluded")
+    songs = songs[keep]
     field = pd.concat([pd.read_csv(Path(data_dir) / f"Stage{i}" / "interactions.csv").assign(stage=i) for i in (2, 3)], ignore_index=True)
     field["random_rec"] = field["rec_type"].isin(RANDOM_REC)
     df = field.merge(songs[["item_id"] + SONG_FEATURES], on="item_id", how="inner", validate="many_to_one")
@@ -72,6 +95,9 @@ def make_model():
 
 def fold_ids(groups, seed):
     """Fold number for every record; all records of a group share one fold."""
+    n_groups = len(np.unique(groups))
+    if n_groups < FOLDS:
+        raise ValueError(f"need at least {FOLDS} groups to hold out, found {n_groups}")
     fold = np.full(len(groups), -1)
     for k, (_, te) in enumerate(GroupKFold(FOLDS, shuffle=True, random_state=seed).split(np.zeros(len(groups)), groups=groups)):
         fold[te] = k
@@ -94,34 +120,72 @@ def oof_predict(X, y, fold):
     return pred
 
 
+def safe(metric, y, pred, mask):
+    """Metric on the masked records, or NaN when there are too few to score."""
+    return float(metric(y[mask], pred[mask])) if mask.sum() >= MIN_EVAL and np.ptp(y[mask]) > 0 else np.nan
+
+
+def cross_validate(d, group_col, target):
+    """Out-of-fold predictions for every feature set and shuffle, on the cohort `d`."""
+    post, pre = TARGETS[target]
+    y = d[post].to_numpy(float)
+    folds = [fold_ids(d[group_col].to_numpy(), s) for s in range(SEEDS)]
+    for f in folds:
+        check_no_leak(f, d[group_col])
+    preds = {name: [oof_predict(d[cols].to_numpy(float), y, f) for f in folds] for name, cols in feature_sets(pre).items()}
+    return y, folds, preds
+
+
+def summarise(y, folds, preds, mask, d, pre, labels):
+    """One row per feature set for the records in `mask`."""
+    stat = {n: {"r2": np.array([safe(r2_score, y, p, mask) for p in ps]), "mae": np.array([safe(mean_absolute_error, y, p, mask) for p in ps])}
+            for n, ps in preds.items()}
+    rows = []
+    for name, ps in preds.items():
+        in_fold = [mask & (folds[0] == k) for k in range(FOLDS)]
+        r2_gain = stat[name]["r2"] - stat[BASELINE]["r2"]
+        mae_gain = stat[BASELINE]["mae"] - stat[name]["mae"]  # positive = smaller error than F1
+        rows.append({
+            **labels, "features": name, "n_features": len(feature_sets(pre)[name]),
+            "n_records": int(mask.sum()), "n_listeners": int(d.loc[mask, "user_id"].nunique()), "n_songs": int(d.loc[mask, "item_id"].nunique()),
+            "r2_seed0": stat[name]["r2"][0], "mae_seed0": stat[name]["mae"][0],
+            "r2_mean_over_shuffles": np.nanmean(stat[name]["r2"]), "r2_min": np.nanmin(stat[name]["r2"]), "r2_max": np.nanmax(stat[name]["r2"]),
+            "mae_mean_over_shuffles": np.nanmean(stat[name]["mae"]),
+            "r2_fold_sd_seed0": float(np.nanstd([safe(r2_score, y, ps[0], m) for m in in_fold], ddof=1)),
+            "mae_fold_sd_seed0": float(np.nanstd([safe(mean_absolute_error, y, ps[0], m) for m in in_fold], ddof=1)),
+            "smallest_fold_seed0": int(min(m.sum() for m in in_fold)),
+            "r2_gain_vs_F1_seed0": r2_gain[0], "r2_gain_vs_F1_mean": np.nanmean(r2_gain), "r2_gain_min": np.nanmin(r2_gain), "r2_gain_max": np.nanmax(r2_gain),
+            "share_shuffles_r2_gain_positive": float(np.mean(r2_gain > 0)),
+            "mae_gain_vs_F1_seed0": mae_gain[0], "mae_gain_vs_F1_mean": np.nanmean(mae_gain),
+            "r2_carry_forward": safe(r2_score, y, d[pre].to_numpy(float), mask),  # predicting "mood after = mood before"
+            "model": f"ridge(alpha={ALPHA})", "folds": FOLDS, "shuffles": SEEDS,
+        })
+    return rows
+
+
 def run(df):
-    rows, audit = [], df[["inter_id", "stage", "user_id", "item_id", "random_rec"]].copy()
-    subsets = {"all field records": np.ones(len(df), bool), "random recommendations only": df["random_rec"].to_numpy()}
+    rows = []
+    audit = df[["inter_id", "stage", "user_id", "item_id", "random_rec"]].copy()
+    is_random = df["random_rec"].to_numpy()
+    rand = df[is_random].reset_index(drop=True)
     for split, group_col in SPLITS.items():
-        folds = [fold_ids(df[group_col].to_numpy(), s) for s in range(SEEDS)]
-        for f in folds:
-            check_no_leak(f, df[group_col])
-        audit[f"fold[{split}]"] = folds[0]
         for target, (post, pre) in TARGETS.items():
-            y = df[post].to_numpy(float)
-            sets = feature_sets(pre)
-            preds = {name: [oof_predict(df[cols].to_numpy(float), y, f) for f in folds] for name, cols in sets.items()}
-            for name in sets:
-                audit[f"pred[{split}|{target}|{name}]"] = preds[name][0]
-            for sub_name, mask in subsets.items():
-                r2 = {n: np.array([r2_score(y[mask], p[mask]) for p in ps]) for n, ps in preds.items()}
-                for name, ps in preds.items():
-                    per_fold = [r2_score(y[mask & (folds[0] == k)], ps[0][mask & (folds[0] == k)]) for k in range(FOLDS)]
-                    gain = r2[name] - r2[BASELINE]
-                    rows.append({
-                        "held_out": split, "target": target, "evaluated_on": sub_name, "features": name, "n_features": len(sets[name]),
-                        "n_records": int(mask.sum()), "n_listeners": int(df.loc[mask, "user_id"].nunique()), "n_songs": int(df.loc[mask, "item_id"].nunique()),
-                        "r2": r2[name].mean(), "r2_min": r2[name].min(), "r2_max": r2[name].max(),
-                        "r2_fold_sd_first_shuffle": float(np.std(per_fold, ddof=1)),
-                        "mae": float(np.mean([mean_absolute_error(y[mask], p[mask]) for p in ps])),
-                        "r2_gain_vs_F1": gain.mean(), "gain_min": gain.min(), "gain_max": gain.max(), "share_shuffles_gain_positive": float((gain > 0).mean()),
-                        "r2_carry_forward": r2_score(y[mask], df.loc[mask, pre]),  # predicting "mood after = mood before"
-                    })
+            audit[f"y[{target}]"] = df[post]
+            labels = {"held_out": split, "target": target}
+            # trained and cross-validated on all field records
+            y, folds, preds = cross_validate(df, group_col, target)
+            audit[f"fold[{split}|trained on all]"] = folds[0]
+            for name, ps in preds.items():
+                audit[f"pred[{split}|{target}|trained on all|{name}]"] = ps[0]
+            rows += summarise(y, folds, preds, np.ones(len(df), bool), df, pre,
+                              {**labels, "trained_on": ALL, "evaluated_on": ALL})
+            rows += summarise(y, folds, preds, is_random, df, pre, {**labels, "trained_on": ALL, "evaluated_on": RANDOM})
+            # trained and cross-validated on random recommendations alone
+            y, folds, preds = cross_validate(rand, group_col, target)
+            audit.loc[is_random, f"fold[{split}|trained on random]"] = folds[0]
+            for name, ps in preds.items():
+                audit.loc[is_random, f"pred[{split}|{target}|trained on random|{name}]"] = ps[0]
+            rows += summarise(y, folds, preds, np.ones(len(rand), bool), rand, pre, {**labels, "trained_on": RANDOM, "evaluated_on": RANDOM})
     return pd.DataFrame(rows), audit
 
 
@@ -141,11 +205,14 @@ def main():
     out.to_csv(args.output_dir / "situnes_predict.csv", index=False, float_format="%.6f")
     audit.to_csv(args.output_dir / "situnes_predict_folds.csv", index=False, float_format="%.6f")
 
-    for (split, target, sub), g in out.groupby(["held_out", "target", "evaluated_on"], sort=False):
-        print(f"\n--- held out: {split} | {target} after listening | {sub} (n={g.n_records.iloc[0]}) | carry-forward R2 = {g.r2_carry_forward.iloc[0]:.3f} ---")
-        print(g[["features", "r2", "r2_fold_sd_first_shuffle", "mae", "r2_gain_vs_F1", "gain_min", "gain_max", "share_shuffles_gain_positive"]].to_string(index=False))
-    print(f"\nRidge alpha={ALPHA}; out-of-fold R2 averaged over {SEEDS} shuffles of {FOLDS}-fold GroupKFold. "
-          "'Random recommendations only' scores the same predictions on that subset (models are trained on all records).")
+    show = ["features", "r2_seed0", "r2_mean_over_shuffles", "r2_fold_sd_seed0", "mae_seed0", "r2_gain_vs_F1_seed0", "r2_gain_vs_F1_mean",
+            "r2_gain_min", "r2_gain_max", "mae_gain_vs_F1_mean"]
+    for (split, target, tr, ev), g in out.groupby(["held_out", "target", "trained_on", "evaluated_on"], sort=False):
+        print(f"\n--- held out: {split} | {target} after listening | trained on {tr} -> scored on {ev} "
+              f"(n={g.n_records.iloc[0]}) | carry-forward R2 = {g.r2_carry_forward.iloc[0]:.3f} ---")
+        print(g[show].to_string(index=False))
+    print(f"\nRidge alpha={ALPHA}; {FOLDS}-fold GroupKFold; seed0 = first shuffle (matches the audit file); mean/min/max are over {SEEDS} shuffles "
+          "and show sensitivity to fold assignment, not independent uncertainty. MAE gain > 0 means a smaller error than F1.")
 
 
 if __name__ == "__main__":

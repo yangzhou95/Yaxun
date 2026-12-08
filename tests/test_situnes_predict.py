@@ -4,6 +4,7 @@
 The synthetic tests need no data. The real-data tests are skipped if data/situnes is absent.
 """
 import hashlib
+import os
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import situnes_predict as sp  # noqa: E402
 
-HAVE_DATA = (ROOT / "data" / "situnes" / "Stage2" / "interactions.csv").exists() and (ROOT / "results" / "situnes_song_scores.csv").exists()
+# SITUNES_SONG_SCORES lets the tests run against a song-score file from another worktree.
+SCORES = Path(os.environ.get("SITUNES_SONG_SCORES", ROOT / "results" / "situnes_song_scores.csv"))
+DATA = ROOT / "data" / "situnes"
+HAVE_DATA = (DATA / "Stage2" / "interactions.csv").exists() and SCORES.exists()
+ALL_ALL = lambda out: out[(out.trained_on == sp.ALL) & (out.evaluated_on == sp.ALL)]
 
 
 def synthetic(n_users=12, n_songs=40, n=600, seed=0, lyric_effect=0.0):
@@ -74,13 +79,14 @@ def test_preprocessing_is_fitted_on_training_fold_only():
 
 def test_no_signal_gives_no_gain_and_real_signal_is_found():
     out0, _ = sp.run(synthetic(lyric_effect=0.0))
-    g0 = out0[(out0.features == "F3 +LLM lyrics") & (out0.evaluated_on == "all field records")]
-    assert (g0.r2_gain_vs_F1 < 0.01).all(), "pure-noise lyric features should not improve held-out R2"
+    g0 = ALL_ALL(out0)
+    assert (g0[g0.features == "F3 +LLM lyrics"].r2_gain_vs_F1_mean < 0.01).all(), "pure-noise lyric features should not improve held-out R2"
     out1, _ = sp.run(synthetic(lyric_effect=0.5))
-    g1 = out1[(out1.features == "F3 +LLM lyrics") & (out1.evaluated_on == "all field records")]
-    assert (g1.r2_gain_vs_F1 > 0.1).all(), "a planted lyric effect should be detected"
+    g1 = ALL_ALL(out1)
+    f3 = g1[g1.features == "F3 +LLM lyrics"]
+    assert (f3.r2_gain_vs_F1_mean > 0.1).all() and (f3.mae_gain_vs_F1_mean > 0).all(), "a planted lyric effect should be detected"
     base = out1[out1.features == sp.BASELINE]
-    assert (base.r2_gain_vs_F1 == 0).all()
+    assert (base.r2_gain_vs_F1_mean == 0).all() and (base.mae_gain_vs_F1_mean == 0).all()
 
 
 def test_shuffled_target_has_no_skill():
@@ -89,23 +95,116 @@ def test_shuffled_target_has_no_skill():
     for dim in ("valence", "arousal"):
         df[f"emo_post_{dim}"] = rng.permutation(df[f"emo_post_{dim}"].to_numpy())
     out, _ = sp.run(df)
-    assert (out[out.evaluated_on == "all field records"].r2 < 0.02).all(), "a shuffled outcome should be unpredictable"
+    assert (ALL_ALL(out).r2_mean_over_shuffles < 0.02).all(), "a shuffled outcome should be unpredictable"
+
+
+def test_random_only_models_never_see_other_records():
+    # Give the non-random records a strong lyric effect and the random ones none. A model trained on
+    # random records alone must find no gain; a model trained on everything will.
+    df = synthetic(n=900, lyric_effect=0.0, seed=5)
+    for dim in ("valence", "arousal"):
+        df.loc[~df.random_rec, f"emo_post_{dim}"] += 1.0 * df.loc[~df.random_rec, f"llm_{dim}"]
+    out, audit = sp.run(df)
+    f3 = out[out.features == "F3 +LLM lyrics"]
+    own = f3[(f3.trained_on == sp.RANDOM) & (f3.evaluated_on == sp.RANDOM)]
+    assert (own.r2_gain_vs_F1_mean < 0.01).all(), "random-only training was influenced by non-random records"
+    assert (own.n_records == int(df.random_rec.sum())).all()
+    assert (ALL_ALL(f3).r2_gain_vs_F1_mean > 0.05).all()
+    assert set(out.trained_on + " -> " + out.evaluated_on) == {f"{sp.ALL} -> {sp.ALL}", f"{sp.ALL} -> {sp.RANDOM}", f"{sp.RANDOM} -> {sp.RANDOM}"}
+    rand_cols = [c for c in audit.columns if "trained on random" in c]
+    assert audit.loc[~df.random_rec.to_numpy(), rand_cols].isna().all().all(), "non-random records got a random-only fold or prediction"
+    assert audit.loc[df.random_rec.to_numpy(), rand_cols].notna().all().all()
+
+
+def test_seed0_metrics_can_be_recomputed_from_the_audit_file():
+    from sklearn.metrics import mean_absolute_error, r2_score
+
+    df = synthetic(lyric_effect=0.3, seed=7)
+    out, audit = sp.run(df)
+    for r in out.itertuples():
+        tag = "trained on all" if r.trained_on == sp.ALL else "trained on random"
+        pred = audit[f"pred[{r.held_out}|{r.target}|{tag}|{r.features}]"]
+        mask = audit.random_rec if r.evaluated_on == sp.RANDOM else pd.Series(True, index=audit.index)
+        y = audit[f"y[{r.target}]"]
+        assert np.isclose(r.r2_seed0, r2_score(y[mask], pred[mask])), "r2_seed0 does not match the audit predictions"
+        assert np.isclose(r.mae_seed0, mean_absolute_error(y[mask], pred[mask]))
+    assert set(out.folds) == {sp.FOLDS} and set(out.shuffles) == {sp.SEEDS} and set(out.model) == {f"ridge(alpha={sp.ALPHA})"}
+
+
+def test_too_few_groups_is_a_clear_error_and_tiny_subsets_give_nan():
+    try:
+        sp.fold_ids(np.array([1, 1, 2, 2, 3]), 0)
+    except ValueError as e:
+        assert "at least" in str(e)
+    else:
+        raise AssertionError("fewer groups than folds was accepted")
+    y = np.arange(20.0)
+    assert np.isnan(sp.safe(lambda a, b: 1.0, y, y, np.arange(20) < sp.MIN_EVAL - 1))
+    assert np.isnan(sp.safe(lambda a, b: 1.0, np.ones(20), y, np.ones(20, bool))), "a constant outcome has no R2"
+    assert sp.safe(lambda a, b: 1.0, y, y, np.ones(20, bool)) == 1.0
+
+
+def _write_scores(tmp, **overrides):
+    songs = pd.DataFrame({"item_id": [1, 2, 3], "english": [True, True, True], "lyric_match_valid": [True, True, False],
+                          **{c: [0.1, 0.2, 0.3] for c in sp.SONG_FEATURES}})
+    for k, v in overrides.items():
+        songs[k] = v
+    data = Path(tmp) / "data"
+    for stage in (2, 3):
+        (data / f"Stage{stage}").mkdir(parents=True, exist_ok=True)
+        pd.DataFrame({"inter_id": [1, 2, 3], "user_id": [1, 2, 3], "item_id": [1, 2, 3], "rec_type": ["Rand", "GCN", "Random"],
+                      "emo_pre_valence": 0.1, "emo_pre_arousal": 0.1, "emo_post_valence": 0.2, "emo_post_arousal": 0.2}
+                     ).to_csv(data / f"Stage{stage}" / "interactions.csv", index=False)
+    path = Path(tmp) / "scores.csv"
+    songs.to_csv(path, index=False)
+    return path, data
+
+
+def test_load_honours_flags_and_rejects_non_boolean_values():
+    with tempfile.TemporaryDirectory() as tmp:
+        path, data = _write_scores(tmp)
+        df = sp.load(path, data)
+        assert set(df.item_id) == {1, 2}, "a song with an invalid lyric match was kept"
+        assert df.random_rec.tolist() == [True, False, True, False]
+        path, data = _write_scores(tmp, english=[True, False, True])
+        assert set(sp.load(path, data).item_id) == {1}
+        for column, bad in [("english", [True, None, True]), ("lyric_match_valid", [True, "yes", False]), ("english", [1, 2, 0])]:
+            path, data = _write_scores(tmp, **{column: bad})
+            try:
+                sp.load(path, data)
+            except ValueError as e:
+                assert column in str(e)
+            else:
+                raise AssertionError(f"non-boolean {column} values {bad} were accepted")
+        path, data = _write_scores(tmp, item_id=[1, 1, 3])
+        try:
+            sp.load(path, data)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("duplicate item_id rows were accepted")
 
 
 def test_real_data_cohort_and_audit_file():
     if not HAVE_DATA:
         print("  (skipped: no SiTunes data)")
         return
-    df = sp.load(ROOT / "results" / "situnes_song_scores.csv", ROOT / "data" / "situnes")
+    scores = pd.read_csv(SCORES)
+    df = sp.load(SCORES, DATA)
     assert not df.duplicated(subset=["stage", "inter_id"]).any(), "a listening record appears twice"
     assert df[sp.SONG_FEATURES].notna().all().all()
+    assert scores.set_index("item_id").loc[df.item_id.unique(), "english"].all()
+    if "lyric_match_valid" in scores:
+        assert scores.set_index("item_id").loc[df.item_id.unique(), "lyric_match_valid"].all(), "an invalid lyric match is in the cohort"
     out, audit = sp.run(df)
     assert len(audit) == len(df)
-    assert set(out.loc[out.evaluated_on == "all field records", "n_records"]) == {len(df)}
-    assert set(out.loc[out.evaluated_on != "all field records", "n_records"]) == {int(df.random_rec.sum())}
+    assert set(ALL_ALL(out).n_records) == {len(df)}
+    assert set(out.loc[out.evaluated_on == sp.RANDOM, "n_records"]) == {int(df.random_rec.sum())}
     for split, col in sp.SPLITS.items():
-        assert (audit.groupby(col)[f"fold[{split}]"].nunique() == 1).all()
-    assert audit.filter(like="pred[").notna().all().all()
+        assert (audit.groupby(col)[f"fold[{split}|trained on all]"].nunique() == 1).all()
+        assert (audit[audit.random_rec].groupby(col)[f"fold[{split}|trained on random]"].nunique() == 1).all()
+    assert audit.filter(like="trained on all").notna().all().all()
+    assert out.filter(like="r2").notna().all().all() and out.filter(like="mae").notna().all().all()
 
 
 def test_real_run_is_deterministic_offline_and_leaves_caches_alone():
@@ -119,7 +218,8 @@ def test_real_run_is_deterministic_offline_and_leaves_caches_alone():
     hashes = []
     for _ in range(2):
         with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run([sys.executable, str(ROOT / "src" / "situnes_predict.py"), "--output-dir", tmp], check=True, env=env, capture_output=True)
+            subprocess.run([sys.executable, str(ROOT / "src" / "situnes_predict.py"), "--song-scores", str(SCORES), "--output-dir", tmp],
+                           check=True, env=env, capture_output=True)
             hashes.append((digest(Path(tmp) / "situnes_predict.csv"), digest(Path(tmp) / "situnes_predict_folds.csv")))
     assert hashes[0] == hashes[1], "two runs produced different output"
     assert before == {c.name: digest(c) for c in caches}, "an LLM cache file changed"
