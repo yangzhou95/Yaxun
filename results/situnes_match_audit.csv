@@ -1,0 +1,299 @@
+item_id,music,singer,matched_title,matched_artist,lyric_match_valid,title_similarity_checked,artist_similarity_checked
+5,You Give Love A Bad Name,Bon Jovi,You Give Love A Bad Name,Bon Jovi,True,1.0,1.0
+6,Have A Little Faith In Me,John Hiatt,Have A Little Faith In Me,John Hiatt,True,1.0,1.0
+8,Baby's Got Sauce,G. Love & Special Sauce,Baby's Got Sauce,G. Love & Special Sauce,True,1.0,1.0
+9,I Want You,Marvin Gaye,I Want You,Marvin Gaye,True,1.0,1.0
+13,Palmdale,Afroman,Palmdale,Afroman,True,1.0,1.0
+14,Tempus Vernum,Enya,Tempus Vernum,Enya,True,1.0,1.0
+17,Can't Let Go,Lucinda Williams,Can't Let Go,Lucinda Williams,True,1.0,1.0
+19,Make Your Own Kind Of Music,Mama Cass Elliot,Make Your Own Kind Of Music,Mama Cass Elliot,True,1.0,1.0
+20,I'm Going To Change The World,The Animals,I'm Going To Change The World,The Animals,True,1.0,1.0
+22,Me And Bobby Mcgee,Janis Joplin,Me And Bobby McGee,Janis Joplin,True,1.0,1.0
+23,Me And The Moon,Something Corporate,Me And The Moon,Something Corporate,True,1.0,1.0
+24,Way Down South,Josh Turner,Way Down South,Josh Turner,True,1.0,1.0
+26,Take The Power Back,Rage Against The Machine,Take the Power Back,Rage Against The Machine,True,1.0,1.0
+28,Wonderlust King,Gogol Bordello,Wonderlust King,Gogol Bordello,True,1.0,1.0
+37,Rooster,Alice In Chains,Rooster,Alice In Chains,True,1.0,1.0
+43,We're All In This Together,Old Crow Medicine Show,We're All In This Together,Old Crow Medicine Show,True,1.0,1.0
+46,Razzle Dazzle Rose,Camera Obscura,Razzle Dazzle Rose,Camera Obscura,True,1.0,1.0
+47,The Stomp,The Hives,The Stomp,The Hives,True,1.0,1.0
+52,Suffocate,J. Holiday,Suffocate,J Holiday,True,1.0,1.0
+57,Spitting Venom,Modest Mouse,Spitting Venom [Explicit],Modest Mouse,True,1.0,1.0
+58,Song Away,Hockey,Song Away,Hockey,True,1.0,1.0
+62,Fools,The Dodos,Fools,The Dodos,True,1.0,1.0
+67,Beautiful Stranger,Madonna,Beautiful Stranger,Madonna,True,1.0,1.0
+70,No Creo En El Jamas,Juanes,No creo en el jamás,Juanes,True,1.0,1.0
+74,Yawns,Frightened Rabbit,Yawns,Frightened Rabbit,True,1.0,1.0
+76,Three Hopeful Thoughts,Rilo Kiley,Three Hopeful Thoughts,Rilo Kiley,True,1.0,1.0
+81,Adrenaline Rush,Obie Trice,Adrenaline Rush,Obie Trice,True,1.0,1.0
+85,Sessed One Night,Redman,,,False,0.0,0.0
+87,All For U,RJD2、Ramble Krohn,All For U,Rjd2,False,1.0,1.0
+89,Climbing Up The Walls,Radiohead,Climbing Up the Walls,Radiohead,True,1.0,1.0
+90,Blue Eyes,Cary Brothers,Blue Eyes,Cary Brothers,True,1.0,1.0
+97,Save Room,John Legend,Save Room,John Legend,True,1.0,1.0
+99,Wounder,Burial,Wounder,Burial,False,1.0,1.0
+100,New Soul,Yael Naïm,New Soul,Yael Naïm,True,1.0,1.0
+104,Movin' On,Bad Company,Movin' On,Bad Company,True,1.0,1.0
+108,Dr. Bombay,Del Tha Funkee Homosapien,Dr. Bombay,Del Tha Funkee Homosapien,True,1.0,1.0
+109,Cherry Bomb,The Runaways,Cherry Bomb,The Runaways,True,1.0,1.0
+111,Lil' Hipster Girl,LMFAO,Lil' Hipster Girl (Explicit),LMFAO,True,1.0,1.0
+114,Smoke Buddah,Redman,Smoke Buddah,Redman,True,1.0,1.0
+117,Closer To The Heart,Rush,Closer To The Heart,Rush,True,1.0,1.0
+120,You Can't Roller Skate In A Buffalo Herd,Roger Miller,You Can’t Roller Skate in a Buffalo Herd,Roger Miller,True,0.9873417721518988,1.0
+126,Days Like These,The Cat Empire,Days Like These,The Cat Empire,True,1.0,1.0
+132,Somebody To Love,Queen,Somebody To Love,Queen,True,1.0,1.0
+136,It's Chico Time,Various Artists,Its Chico Time,Various Artists,False,0.9655172413793104,1.0
+142,Who Do You Think,Interpol,Who Do You Think,Interpol,True,1.0,1.0
+144,Baby Come Back,Player,Baby Come Back,Player,True,1.0,1.0
+148,Dimension,Wolfmother,Dimension,Wolfmother,True,1.0,1.0
+149,Greenback Dollar,The Kingston Trio,Greenback Dollar,The Kingston Trio,True,1.0,1.0
+153,Just Missed The Train,Kelly Clarkson,Just Missed the Train,Kelly Clarkson,True,1.0,1.0
+156,Someday,Nickelback,Someday,Nickelback,True,1.0,1.0
+158,Sundrenched World,Joshua Radin,Sundrenched World,Joshua Radin,True,1.0,1.0
+168,Back To Black,Amy Winehouse,Back To Black,Amy Winehouse,True,1.0,1.0
+169,Human Disco Ball,Plastilina Mosh,Human Disco Ball,Plastilina Mosh,True,1.0,1.0
+170,With Twilight As My Guide,The Mars Volta,With Twilight as My Guide,The Mars Volta,True,1.0,1.0
+171,Good Enough,Evanescence,Good Enough,Evanescence,True,1.0,1.0
+172,Are You Dead Yet,Children Of Bodom,Are You Dead Yet?,Children Of Bodom,True,1.0,1.0
+174,Crossfire,23 Skidoo,,,False,0.0,0.0
+175,N-pepa - Push It,Salt,N-Pepa - Shoop,Salt,False,0.6923076923076923,1.0
+182,American Rejects - The Last Song,The All,American Rejects - It Ends Ton,The All,False,0.7586206896551724,1.0
+192,Boa Sorte _ Good Luck,Vanessa Da Mata,Boa Sorte / Good Luck,Vanessa Da Mata,True,1.0,1.0
+195,You're Gonna Miss,Ashanti,You're Gonna Miss,Ashanti,True,1.0,1.0
+202,Crying Like A Church On Monday,New Radicals,Crying Like a Church on Monday,New Radicals,True,1.0,1.0
+204,Emitiendo,Macaco,Emitiendo,Macaco,True,1.0,1.0
+205,Unholy Confessions,Avenged Sevenfold,Unholy Confessions,Avenged Sevenfold,True,1.0,1.0
+206,Makes Me Wonder,Maroon 5,Makes Me Wonder,Maroon 5,True,1.0,1.0
+207,The Bunker,Beirut,The Bunker,Beirut,True,1.0,1.0
+208,The News,Jack Johnson,The News,Jack Johnson,True,1.0,1.0
+209,Piggy,Nine Inch Nails,Piggy,Nine Inch Nails,True,1.0,1.0
+216,A Life Worth Living,Aereogramme,A Life Worth Living,Aereogramme,True,1.0,1.0
+222,Kids In America,Cascada,Kids In America,Cascada,True,1.0,1.0
+223,The Dream Of The Dolphin,Enigma,The Dream of The Dolphin,Enigma,True,1.0,1.0
+228,In The Summertime,The Rural Alberta Advantage,In The Summertime,The Rural Alberta Advantage,True,1.0,1.0
+233,Ses Monuments,Sea Wolf,Ses Monuments,Sea Wolf,True,1.0,1.0
+239,Let Me Kiss You,Morrissey,Let Me Kiss You,Morrissey,True,1.0,1.0
+243,Queer Fellow,Paul Kalkbrenner,Queer Fellow,Paul Kalkbrenner,True,1.0,1.0
+245,Secret Lovers,Atlantic Starr,Secret Lovers,Atlantic Starr,True,1.0,1.0
+257,Bow Down,Westside Connection,Bow Down,Westside Connection,True,1.0,1.0
+258,Last Night,Traveling Wilburys,Last Night,Traveling Wilburys,True,1.0,1.0
+264,In The Sun,She & Him,In the Sun,She,True,1.0,1.0
+266,Alright,Darius Rucker,Alright,Darius Rucker,True,1.0,1.0
+268,Professional Party People,Basshunter,Professional Party People,Basshunter,True,1.0,1.0
+269,These Days,The Black Keys,These Days,The Black Keys,True,1.0,1.0
+273,Desire,Ryan Adams,Desire,Ryan Adams,True,1.0,1.0
+275,Born In The 50's,The Police,Born In The 50's,The Police,True,1.0,1.0
+276,Catch Me If You Can,John Williams,Catch Me If You Can,John Williams,False,1.0,1.0
+279,Must Be Dreaming,Frou Frou,Must Be Dreaming,Frou Frou,True,1.0,1.0
+282,Nobody's Perfect,Hannah Montana,Nobody’s Perfect,Hannah Montana,True,0.967741935483871,1.0
+283,Battle,Colbie Caillat,Battle,Colbie Caillat,True,1.0,1.0
+285,Weather Storm,Craig Armstrong,Weather Storm,Craig Armstrong,False,1.0,1.0
+289,Tire Swing,Kimya Dawson,Tire Swing,Kimya Dawson,True,1.0,1.0
+297,Sad Song,Au Revoir Simone,Sad Song,Au Revoir Simone,True,1.0,1.0
+300,Like A Stone,Audioslave,Like a stone,Audioslave (Audioslave),True,1.0,1.0
+303,You're The One,The Black Keys,You're the One,The Black Keys,True,1.0,1.0
+309,Milonga Del Marinero Y El Capitán,Los Rodriguez,,,False,0.0,0.0
+312,Hell On The Heart,Eric Church,"Hell On The Heart (Live At Mts Centre, Winnipeg, Mb, March 7, 2017)",Eric Church,True,1.0,1.0
+315,Carnivores Unite,Blockhead,Carnivores Unite,Blockhead,False,1.0,1.0
+319,Mr. Marley,Damian _Jr. Gong_ Marley,Mr. Marley,Damian “Jr. Gong” Marley,True,1.0,1.0
+320,Digging The Grave,Faith No More,Digging The Grave,Faith No More,True,1.0,1.0
+325,Where The Rain Grows,Helloween,Where the Rain Grows,Helloween,True,1.0,1.0
+327,This Tornado Loves You,Neko Case,This Tornado Loves You,Neko Case,True,1.0,1.0
+329,Boys Don't Cry,The Cure,Boys Don't Cry,The Cure,True,1.0,1.0
+332,Dance Away,Roxy Music,Dance Away,Roxy Music,True,1.0,1.0
+333,A Night To Remember,High School Musical Cast,A Night to Remember,High School Musical Cast,True,1.0,1.0
+341,Jungle Man,Red Hot Chili Peppers,Jungle Man,Red Hot Chili Peppers,True,1.0,1.0
+342,Hearts On Fire,Cut Copy,Hearts on Fire,Cut Copy,True,1.0,1.0
+344,The Rose,Bette Midler,The Rose (The Rose),Bette Midler,True,1.0,1.0
+349,Easy,Faith No More,Easy,Faith No More,True,1.0,1.0
+356,Midnight In A Perfect World,DJ Shadow,Midnight In A Perfect World,DJ Shadow,True,1.0,1.0
+360,Doesn't Mean Anything,Alicia Keys,Doesn't Mean Anything,Alicia Keys,True,1.0,1.0
+361,Fog,Radiohead,Fog,Radiohead,True,1.0,1.0
+363,Unspoken,Four Tet,Unspoken,Four Tet,False,1.0,1.0
+364,Elegant Disasters,Electric President,Elegant Disasters,Electric President,True,1.0,1.0
+367,Chameleon,Trentemøller,Chameleon,Trentemøller,False,1.0,1.0
+372,Frances The Mute,The Mars Volta,Frances The Mute,The Mars Volta,True,1.0,1.0
+373,Blessed Be Your Name,Tower Lights、Beth Redman、Matt Redman,,,False,0.0,0.0
+375,She's Out Of My Life,Michael Jackson,She's Out Of My Life,Michael Jackson,True,1.0,1.0
+384,Happy Boys & Girls,Aqua,Happy Boys & Girls,Aqua,True,1.0,1.0
+388,Under Control,Parachute,Under Control - Album Version,Parachute,True,1.0,1.0
+390,Candy Rain,Soul For Real,Candy Rain,Soul For Real,True,1.0,1.0
+395,I Should Be...,Dru Hill,I Should Be...,Dru Hill,True,1.0,1.0
+397,Inside Of You,Hoobastank,Inside Of You,Hoobastank,True,1.0,1.0
+409,Vienna ,The Fray,Vienna,The Fray,True,1.0,1.0
+411,Beach Baby,Bon Iver,Beach Baby,Bon Iver,True,1.0,1.0
+414,Cold As You,Taylor Swift,Cold As You,Taylor Swift,True,1.0,1.0
+418,Shoo Be Doo Be Doo Da Day,Michael Jackson,Shoo-Be-Doo-Be-Doo-Da-Day,Michael Jackson,True,1.0,1.0
+422,Love Letters,Diana Krall,Love Letters,Diana Krall,True,1.0,1.0
+427,Industrial Revolution,Immortal Technique,Industrial Revolution (Paused),Immortal Technique,True,1.0,1.0
+428,Good Lovin' Gone Bad,Bad Company,Good Lovin' Gone Bad,Bad Company,True,1.0,1.0
+429,Walk - Don't Run,The Ventures,,,False,0.0,0.0
+434,We're No Here,Mogwai,We’re No Here,Mogwai,False,0.96,1.0
+439,Losing My Mind,Maroon 5,Losing My Mind,Maroon 5,True,1.0,1.0
+440,Stronger,Britney Spears,Stronger,Britney Spears,True,1.0,1.0
+442,White Winter Hymnal,Fleet Foxes,White Winter Hymnal,Fleet Foxes,True,1.0,1.0
+451,My Father's Eyes,Eric Clapton,My Father's Eyes,Eric Clapton,True,1.0,1.0
+461,Watercolour,Pendulum,Watercolour,Pendulum,True,1.0,1.0
+465,Carbon Monoxide,Cake,Carbon Monoxide,Cake,True,1.0,1.0
+468,Livin' On A Prayer,Bon Jovi,Livin On A Prayer,Bon Jovi,True,1.0,1.0
+469,Pax Deorum,Enya,Pax Deorum,Enya,True,1.0,1.0
+471,Alone Again Or,Love,Alone Again Or,Love,True,1.0,1.0
+480,Since U Been Gone,Kelly Clarkson,Since U Been Gone,Kelly Clarkson,True,1.0,1.0
+490,Cuts Like A Knife,Bryan Adams,Cuts Like A Knife,Bryan Adams,True,1.0,1.0
+491,Everybody Loves Me,OneRepublic,Everybody Loves Me,OneRepublic,True,1.0,1.0
+493,Sympathique,Pink Martini,Sympathique,Pink Martini,True,1.0,1.0
+499,Heartbeat,Scouting for Girls,Heartbeat,Scouting for Girls,True,1.0,1.0
+504,Superfreak,Beatfreakz,Superfreak,BeatFreakz,True,1.0,1.0
+506,Better Off Alone,Alice Deejay,Better Off Alone,Alice Deejay,True,1.0,1.0
+507,Fallen Embers,Enya,Fallen Embers,Enya,True,1.0,1.0
+508,Lady In Black,Ensiferum,Lady in Black,Ensiferum,True,1.0,1.0
+510,Mr. Soul,Buffalo Springfield,Mr. Soul,Buffalo Springfield,True,1.0,1.0
+514,Bleed Like Me,Garbage,Bleed Like Me,Garbage,True,1.0,1.0
+516,Fear And Love,Morcheeba,Fear And Love,Morcheeba,True,1.0,1.0
+517,Home For A Rest,Spirit of the West,Home For A Rest,Spirit Of The West,True,1.0,1.0
+518,Mind's Eye,Wolfmother,Mind's Eye,Wolfmother,True,1.0,1.0
+520,My Immortal,Evanescence,My Immortal,EvaneScence,True,1.0,1.0
+523,Love,Keyshia Cole,Love,Keyshia Cole,True,1.0,1.0
+524,Louder Than Thunder,The Devil Wears Prada,Louder Than Thunder,The Devil Wears Prada,True,1.0,1.0
+529,Where The Hood At,DMX,Where the Hood At?,DMX,True,1.0,1.0
+532,The Likes Of You Again,Flogging Molly,The Likes Of You Again,Flogging Molly,True,1.0,1.0
+541,Hay Un Son,Orishas,Hay Un Son,Orishas,True,1.0,1.0
+544,Crosses,José González,Crosses,José González,True,1.0,1.0
+548,What Goes Around...comes Around,Justin Timberlake,What Goes Around..Comes Around,Justin Timberlake,True,1.0,1.0
+550,Oh Jungleland,Simple Minds,Oh Jungleland,Simple Minds,True,1.0,1.0
+555,Blood Bank,Bon Iver,Blood Bank,Bon Iver,True,1.0,1.0
+558,Almeno Tu Nell'universo,Elisa,Almeno tu nell’universo,Elisa,True,0.9777777777777777,1.0
+562,Sweet About Me,Gabriella Cilmi,Sweet About Me,Gabriella Cilmi,True,1.0,1.0
+565,Stand Up,Flobots,Stand Up,Flobots,True,1.0,1.0
+571,Valerie,Amy Winehouse,Valerie,Amy Winehouse,True,1.0,1.0
+576,Chapel Of Love,The Dixie Cups,Chapel Of Love,The Dixie Cups,True,1.0,1.0
+578,Bonita Applebum,A Tribe Called Quest,Bonita Applebum,A Tribe Called Quest,True,1.0,1.0
+588,Graduation Day,Kanye West,Graduation Day,Kanye West,True,1.0,1.0
+591,Old Song,Max Richter,,,False,0.0,0.0
+594,She Moves In Her Own Way,The Kooks,She Moves In Her Own Way,The Kooks,True,1.0,1.0
+597,Swim,Surfer Blood,Swim,Surfer Blood,True,1.0,1.0
+598,My Oldest Memory,Bowerbirds,6 My Oldest Memory,Bowerbirds,True,0.9411764705882353,1.0
+600,Tko,Le Tigre,TKO,Le Tigre,True,1.0,1.0
+602,Dogs,Damien Rice,Dogs,Damien Rice,True,1.0,1.0
+603,Thinking Of You,Katy Perry,Thinking Of You -  (from Thinking Of You),Katy Perry,True,1.0,1.0
+604,Sixteen,No Doubt,Sixteen,No Doubt,True,1.0,1.0
+605,Haunted,Evanescence,Haunted,Evanescence,True,1.0,1.0
+609,Pity For A Dime,Creed,Pity For A Dime,Creed,True,1.0,1.0
+613,Money On My Mind,Lil Wayne,Money On My Mind,Lil Wayne,True,1.0,1.0
+619,Crepuscule With Nellie,"Thelonious Monk,Thelonious Monk Septet",Crepuscule with Nellie,Thelonious Monk,True,1.0,1.0
+621,Come See About Me,The Supremes,Come See About Me,The Supremes,True,1.0,1.0
+627,Love Rain,Jill Scott,Love Rain,Jill Scott,True,1.0,1.0
+629,Act Nice And Gentle,The Black Keys,10 act nice and gentle,The Black Keys,True,0.926829268292683,1.0
+634,Cubism Dream,Local Natives,Cubism Dream,Local Natives,True,1.0,1.0
+635,Tourniquet,Evanescence,Tourniquet,Evanescence,True,1.0,1.0
+638,Blind,Jars Of Clay,Blind,Jars of Clay,True,1.0,1.0
+639,Ripcord,Radiohead,Ripcord,Radiohead,True,1.0,1.0
+649,Whatever It Takes,Lifehouse,Whatever It Takes,Lifehouse,True,1.0,1.0
+652,My Slumbering Heart,Rilo Kiley,My Slumbering Heart,Rilo Kiley,True,1.0,1.0
+659,Injection,Rise Against,Injection,Rise Against,True,1.0,1.0
+667,Whereabouts Unknown,Rise Against,Whereabouts Unknown,Rise Against,True,1.0,1.0
+672,Get Ready,Flipsyde,Get Ready,Flipsyde,True,1.0,1.0
+673,The Red Telephone,Love,The Red Telephone,Love,True,1.0,1.0
+676,My Happy Ending,Avril Lavigne,My Happy Ending,Avril Lavigne,True,1.0,1.0
+677,Monkey 23,The Kills,Monkey 23,The Kills,True,1.0,1.0
+680,Sweet Escape,Paul Cardall,Sweet Escape,Paul Cardall,False,1.0,1.0
+689,Radio Broadcast,Wax Tailor,Radio Broadcast,Wax Tailor,True,1.0,1.0
+697,Crazy,Aerosmith,Crazy,Aerosmith,True,1.0,1.0
+699,Now There's That Fear Again,Múm,,,False,0.0,0.0
+706,Can't Keep,Pearl Jam,Can't Keep,Pearl Jam,True,1.0,1.0
+707,The Good Left Undone,Rise Against,The Good Left Undone,Rise Against,True,1.0,1.0
+709,Epona,Enya,Epona,ENYA,False,1.0,1.0
+712,Nice To Fit In,Josh Rouse,Nice to Fit In,Josh Rouse,True,1.0,1.0
+716,Te Extraño,Xtreme,,,False,0.0,0.0
+717,I'm Not In Love,Charly García,,,False,0.0,0.0
+719,This Is Hardcore,Pulp,This Is Hardcore,Pulp,True,1.0,1.0
+720,Knocking On Forbidden Doors,Enigma,Knocking On Forbidden Doors,Enigma,True,1.0,1.0
+723,This Devil's Workday ,Modest Mouse,This Devil's Workday,Modest Mouse,True,1.0,1.0
+726,Kid,Amos Lee,Kid,Amos Lee,True,1.0,1.0
+727,Personal,Stars,Personal,Stars,True,1.0,1.0
+731,Paradise,Sade,Paradise,Sade,True,1.0,1.0
+736,The Devil,PJ Harvey,The Devil,PJ Harvey,True,1.0,1.0
+739,Planet Caravan,Black Sabbath,Planet Caravan,Black Sabbath,True,1.0,1.0
+741,I Touch Myself,Divinyls,I Touch Myself,Divinyls,True,1.0,1.0
+742,Distance And Time,Alicia Keys,Distance And Time,Alicia Keys,True,1.0,1.0
+743,Eu Quero Alguém,Cazuza,Eu Quero Alguém,Cazuza,True,1.0,1.0
+744,Photograph,Weezer,Photograph,Weezer,True,1.0,1.0
+752,Proceed,The Roots,Proceed,The Roots,True,1.0,1.0
+754,Thriller,Michael Jackson,Thriller,Michael Jackson,True,1.0,1.0
+757,The Darkest Night Of All,Lisa Germano,The Darkest Night Of All,Lisa Germano,True,1.0,1.0
+759,Let Me See,Morcheeba,Let Me See,Morcheeba,True,1.0,1.0
+761,Bloodstream,Stateless,Bloodstream,Stateless,True,1.0,1.0
+768,505,Arctic Monkeys,505,Arctic Monkeys,True,1.0,1.0
+776,Love Me Girl,Yeasayer,Love Me Girl,Yeasayer,True,1.0,1.0
+780,Doin' My Thing,Luke Bryan,Doin’ My Thing,Luke Bryan,True,1.0,1.0
+784,What It Look Like,Spank Rock,What It Look Like,Spank Rock,True,1.0,1.0
+786,I Buried A Bone,Blind Pilot,I Buried A Bone,Blind Pilot,True,1.0,1.0
+789,Take Me As I Am,Sugarland,Take Me As I Am,Sugarland,True,1.0,1.0
+790,Daffodil Lament,The Cranberries,Daffodil Lament,The Cranberries,True,1.0,1.0
+791,The Beer,Kimya Dawson,The Beer (Paused),Kimya Dawson,True,1.0,1.0
+793,Bala Bay Inn,Valley of the Giants,Bala Bay Inn,Valley Of The Giants,True,1.0,1.0
+795,Three Hours,Nick Drake,Three Hours,Nick Drake,True,1.0,1.0
+796,Otherwise,Morcheeba,Otherwise,Morcheeba,True,1.0,1.0
+807,Underground,Ben Folds Five,Underground,Ben Folds Five,True,1.0,1.0
+812,Night Of The Iguana,The Cinematic Orchestra,,,False,0.0,0.0
+814,I'll Be There For You,The Rembrandts,I'll Be There for You,The Rembrandts,True,1.0,1.0
+816,I'm All Over It,Jamie Cullum,I'm All Over It,Jamie Cullum,True,1.0,1.0
+818,Brokeback Mountain 1,Gustavo Santaolalla,,,False,0.0,0.0
+820,Riverside,Sidney Samson,Riverside,Sidney Samson,True,1.0,1.0
+822,Wonderwall,Ryan Adams,Wonderwall,Ryan Adams,True,1.0,1.0
+823,Hello,Evanescence,Hello,Evanescence,True,1.0,1.0
+826,Lazy Jane,STEVE CAMP,Lazy Jane,Steve Camp,True,1.0,1.0
+835,Slide Show,Travis,Slide Show,Travis,True,1.0,1.0
+839,Your Picture,Camera Obscura,Your Picture,Camera Obscura,True,1.0,1.0
+843,Mia,"DJ Khaled,Lil Wayne",Mia,DJ Khaled feat. Lil Wayne,True,1.0,1.0
+848,Day And Night,Billie Piper,Day and Night,Billie Piper,True,1.0,1.0
+862,Whistle For Will,Hot Chip,Whistle For Will,Hot Chip,True,1.0,1.0
+863,Life In Technicolor Ii,Coldplay,Life In Technicolor II,Coldplay,True,1.0,1.0
+868,Red Dirt Road,Brooks & Dunn,Red Dirt Road,Brooks & Dunn,True,1.0,1.0
+872,Oh Timbaland,Timbaland,Oh Timbaland,Timbaland,True,1.0,1.0
+873,Ty Cobb,Soundgarden,Ty Cobb,Soundgarden,True,1.0,1.0
+874,The Privateers,Andrew Bird,The Privateers,Andrew Bird,True,1.0,1.0
+875,Sullen Girl,Fiona Apple,Sullen Girl,Fiona Apple,True,1.0,1.0
+876,Overtime,Girl Talk,,,False,0.0,0.0
+878,Enter Sandman,Apocalyptica,Enter Sandman,Apocalyptica,False,1.0,1.0
+883,When You're Gone,Avril Lavigne,When You're Gone,Avril Lavigne,True,1.0,1.0
+886,Tied Together With A Smile,Taylor Swift,Tied Together With a Smile,Taylor Swift,True,1.0,1.0
+897,Freak Train,Kurt Vile,Freak Train,Kurt Vile,True,1.0,1.0
+898,D Song,Bonobo,D Song,Bonobo,False,1.0,1.0
+900,Tits On The Radio,Scissor Sisters,Tits on the Radio,Scissor Sisters,True,1.0,1.0
+905,Two Tribes,Frankie Goes To Hollywood,Two Tribes,Frankie Goes to Hollywood,True,1.0,1.0
+908,A Moment Like This,Leona Lewis,A Moment Like This,Leona Lewis,True,1.0,1.0
+910,Let's Dance,Miley Cyrus,﻿Let's Dance,﻿Miley Cyrus,True,1.0,1.0
+911,Infected,Bad Religion,Infected,Bad Religion,True,1.0,1.0
+912,Drones In The Valley,Cage The Elephant,Drones In The Valley,Cage The Elephant,True,1.0,1.0
+914,Almaz,Randy Crawford,Almaz,Randy Crawford,True,1.0,1.0
+915,Bad,U2,Bad,U2,True,1.0,1.0
+916,Streets Of London ,Ralph McTell,Streets of London,Ralph McTell,True,1.0,1.0
+917,Tokyo Drift,Teriyaki Boyz,Tokyo Drift,Teriyaki Boyz,True,1.0,1.0
+920,Fuori Dal Mondo,Ludovico Einaudi,Fuori dal mondo,Ludovico Einaudi,False,1.0,1.0
+923,Metric Lips,The New Grass Revival,,,False,0.0,0.0
+924,Fitter Happier,Radiohead,Fitter Happier,Radiohead,True,1.0,1.0
+925,Devil's Spoke,Laura Marling,Devil's Spoke,Laura Marling,True,1.0,1.0
+934,Revenge,James Horner,Revenge,James Horner,False,1.0,1.0
+936,Shine On,The Kooks,Shine On,The Kooks,True,1.0,1.0
+937,More Than Words,Extreme,More Than Words,Extreme,True,1.0,1.0
+941,You And Me,Plain White T's,You and Me,Plain White T's,True,1.0,1.0
+945,Ho Ho Hopefully,The Maine,Ho Ho Hopefully,The Maine,True,1.0,1.0
+946,Ride The Lightning,Metallica,Ride The Lightning,Metallica,True,1.0,1.0
+947,Friend Of A Friend,Foo Fighters,Friend of a Friend,Foo Fighters,True,1.0,1.0
+951,Roses Are Red,Aqua,Roses Are Red,Aqua,True,1.0,1.0
+954,Honeybee,The Wallflowers,Honeybee,The Wallflowers,True,1.0,1.0
+955,False Knight On The Road,Fleet Foxes,False Knight on the Road,Fleet Foxes,True,1.0,1.0
+956,Blue Alert,Madeleine Peyroux,Blue Alert,Madeleine Peyroux,True,1.0,1.0
+957,Ironmasters,The Men They Couldn't Hang,Ironmasters,The Men They Couldn't Hang,True,1.0,1.0
+962,I Repeat,Weeping Tile,,,False,0.0,0.0
+965,Christine,Jorn,,,False,0.0,0.0
+972,Blood On The Motorway,DJ Shadow,Blood On The Motorway,DJ Shadow,True,1.0,1.0
+974,Stacy's Mom,Fountains Of Wayne,Stacy's Mom,Fountains of Wayne,True,1.0,1.0
+975,Teach U A Lesson,Robin Thicke,Teach U a Lesson,Robin Thicke,True,1.0,1.0
+977,Clumsy,Fergie,Clumsy,Fergie,True,1.0,1.0
+984,Get Up,Washed Out,Get Up,Washed Out,True,1.0,1.0
+987,What's So Bad About Feeling Good,Wang Chung,What's So Bad About Feeling Good?,Wang Chung,True,1.0,1.0
+994,The Sprawl,Sonic Youth,The Sprawl,Sonic Youth,True,1.0,1.0
+995,Welcome To Lunar Industries,Clint Mansell,Welcome to Lunar Industries,Clint Mansell,False,1.0,1.0
+996,P Is For Piano ,Massive Attack,P Is For Piano,Massive Attack,False,1.0,1.0
