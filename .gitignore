@@ -1,5 +1,8 @@
 .venv/
-data/
+# data: only the small SiTunes files are in the repo; lyrics are copyrighted and stay local
+data/*
+!data/situnes/
+data/situnes/lyrics/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
