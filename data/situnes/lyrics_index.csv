@@ -1,0 +1,299 @@
+item_id,status,matched_title,matched_artist,title_similarity,artist_similarity,duration_gap_s,n_words,music,singer,general_genre,instrumentalness
+5,ok,You Give Love A Bad Name,Bon Jovi,1.0,1.0,0.1,305.0,You Give Love A Bad Name,Bon Jovi,rock,0.0
+6,ok,Have A Little Faith In Me,John Hiatt,1.0,1.0,0.5,341.0,Have A Little Faith In Me,John Hiatt,rock,0.0
+8,ok,Baby's Got Sauce,G. Love & Special Sauce,1.0,0.79,0.0,536.0,Baby's Got Sauce,G. Love & Special Sauce,rnb,0.0
+9,ok,I Want You,Marvin Gaye,1.0,1.0,0.4,266.0,I Want You,Marvin Gaye,rnb,0.317
+13,ok,Palmdale,Afroman,1.0,1.0,0.0,905.0,Palmdale,Afroman,hip-hop,0.0
+14,ok,Tempus Vernum,Enya,1.0,1.0,0.3,54.0,Tempus Vernum,Enya,new age,0.927
+17,ok,Can't Let Go,Lucinda Williams,1.0,1.0,0.0,372.0,Can't Let Go,Lucinda Williams,country,0.0288
+19,ok,Make Your Own Kind Of Music,Mama Cass Elliot,1.0,1.0,0.0,165.0,,,,
+20,ok,I'm Going To Change The World,The Animals,1.0,1.0,0.0,213.0,I'm Going To Change The World,The Animals,rock,0.00221
+22,ok,Me And Bobby McGee,Janis Joplin,1.0,1.0,0.3,342.0,Me And Bobby Mcgee,Janis Joplin,rock,5.84e-05
+23,ok,Me And The Moon,Something Corporate,1.0,1.0,0.0,283.0,Me And The Moon,Something Corporate,rock,0.000554
+24,ok,Way Down South,Josh Turner,1.0,1.0,0.0,254.0,Way Down South,Josh Turner,country,0.0861
+26,ok,Take the Power Back,Rage Against The Machine,1.0,1.0,0.4,480.0,Take The Power Back,Rage Against The Machine,rock,7.15e-05
+28,ok,Wonderlust King,Gogol Bordello,1.0,1.0,0.0,271.0,Wonderlust King,Gogol Bordello,rock,0.0
+37,ok,Rooster,Alice In Chains,1.0,1.0,0.3,172.0,Rooster,Alice In Chains,other,0.0005809999999999
+43,ok,We're All In This Together,Old Crow Medicine Show,1.0,1.0,0.5,204.0,We're All In This Together,Old Crow Medicine Show,country,0.00243
+46,ok,Razzle Dazzle Rose,Camera Obscura,1.0,1.0,0.4,59.0,Razzle Dazzle Rose,Camera Obscura,indie,0.764
+47,ok,The Stomp,The Hives,1.0,1.0,0.0,139.0,The Stomp,The Hives,rock,0.858
+52,ok,Suffocate,J Holiday,1.0,1.0,0.1,462.0,Suffocate,J. Holiday,rnb,0.0
+57,ok,Spitting Venom [Explicit],Modest Mouse,1.0,1.0,0.0,690.0,Spitting Venom,Modest Mouse,rock,0.00245
+58,ok,Song Away,Hockey,1.0,1.0,0.0,391.0,Song Away,Hockey,indie,0.0
+62,ok,Fools,The Dodos,1.0,1.0,0.1,199.0,Fools,The Dodos,indie,0.0335
+67,ok,Beautiful Stranger,Madonna,1.0,1.0,0.2,254.0,Beautiful Stranger,Madonna,pop,3.53e-05
+70,ok,No creo en el jamás,Juanes,1.0,1.0,0.0,281.0,No Creo En El Jamas,Juanes,reggae,0.0
+74,ok,Yawns,Frightened Rabbit,1.0,1.0,0.4,150.0,Yawns,Frightened Rabbit,indie,0.177
+76,ok,Three Hopeful Thoughts,Rilo Kiley,1.0,1.0,0.0,160.0,Three Hopeful Thoughts,Rilo Kiley,indie,0.00767
+81,ok,Adrenaline Rush,Obie Trice,1.0,1.0,0.1,527.0,Adrenaline Rush,Obie Trice,hip-hop,1.56e-06
+85,not_found,,,,,,,Sessed One Night,Redman,other,0.191
+87,instrumental,All For U,Rjd2,1.0,1.0,0.2,0.0,All For U,RJD2、Ramble Krohn,electronic,0.889
+89,ok,Climbing Up the Walls,Radiohead,1.0,1.0,0.2,157.0,Climbing Up The Walls,Radiohead,alternative,0.141
+90,ok,Blue Eyes,Cary Brothers,1.0,1.0,0.3,217.0,Blue Eyes,Cary Brothers,indie,2.71e-06
+97,ok,Save Room,John Legend,1.0,1.0,0.3,325.0,Save Room,John Legend,rnb,0.0
+99,instrumental,Wounder,Burial,1.0,1.0,0.3,0.0,Wounder,Burial,other,0.949
+100,ok,New Soul,Yael Naïm,1.0,1.0,0.1,264.0,New Soul,Yael Naïm,pop,9.19e-05
+104,ok,Movin' On,Bad Company,1.0,1.0,0.5,186.0,Movin' On,Bad Company,rock,0.0938
+108,ok,Dr. Bombay,Del Tha Funkee Homosapien,1.0,1.0,0.1,709.0,Dr. Bombay,Del Tha Funkee Homosapien,hip-hop,0.0004269999999999
+109,ok,Cherry Bomb,The Runaways,1.0,1.0,0.3,168.0,Cherry Bomb,The Runaways,rock,4.75e-05
+111,ok,Lil' Hipster Girl (Explicit),LMFAO,1.0,1.0,0.0,292.0,Lil' Hipster Girl,LMFAO,rock,0.000289
+114,ok,Smoke Buddah,Redman,1.0,1.0,0.0,345.0,Smoke Buddah,Redman,hip-hop,0.0
+117,ok,Closer To The Heart,Rush,1.0,1.0,0.0,128.0,,,,
+120,ok,You Can’t Roller Skate in a Buffalo Herd,Roger Miller,0.99,1.0,0.1,320.0,You Can't Roller Skate In A Buffalo Herd,Roger Miller,country,0.0
+126,ok,Days Like These,The Cat Empire,1.0,1.0,0.0,283.0,Days Like These,The Cat Empire,rnb,2.3e-06
+132,ok,Somebody To Love,Queen,1.0,1.0,0.5,418.0,Somebody To Love,Queen,rock,0.0
+136,instrumental,Its Chico Time,Various Artists,0.97,1.0,8.3,0.0,It's Chico Time,Various Artists,pop,0.9
+142,ok,Who Do You Think,Interpol,1.0,1.0,0.0,304.0,Who Do You Think,Interpol,rock,0.865
+144,ok,Baby Come Back,Player,1.0,1.0,0.8,284.0,Baby Come Back,Player,rock,1.7e-05
+148,ok,Dimension,Wolfmother,1.0,1.0,0.5,165.0,Dimension,Wolfmother,rock,0.0155
+149,ok,Greenback Dollar,The Kingston Trio,1.0,1.0,0.2,301.0,Greenback Dollar,The Kingston Trio,country,0.0
+153,ok,Just Missed the Train,Kelly Clarkson,1.0,1.0,0.0,278.0,Just Missed The Train,Kelly Clarkson,pop,1.9e-05
+156,ok,Someday,Nickelback,1.0,1.0,0.5,330.0,Someday,Nickelback,rock,0.000247
+158,ok,Sundrenched World,Joshua Radin,1.0,1.0,0.5,189.0,Sundrenched World,Joshua Radin,other,0.0107
+168,ok,Back To Black,Amy Winehouse,1.0,1.0,0.3,217.0,Back To Black,Amy Winehouse,rnb,2.05e-05
+169,ok,Human Disco Ball,Plastilina Mosh,1.0,1.0,0.5,139.0,Human Disco Ball,Plastilina Mosh,pop,0.419
+170,ok,With Twilight as My Guide,The Mars Volta,1.0,1.0,0.1,263.0,With Twilight As My Guide,The Mars Volta,rock,0.000237
+171,ok,Good Enough,Evanescence,1.0,1.0,0.4,165.0,Good Enough,Evanescence,rock,0.000348
+172,ok,Are You Dead Yet?,Children Of Bodom,1.0,1.0,0.1,227.0,Are You Dead Yet,Children Of Bodom,metal,0.14
+174,not_found,,,,,,,Crossfire,23 Skidoo,jazz,0.8959999999999999
+175,ok,N-Pepa - Shoop,Salt,1.0,1.0,31.1,670.0,N-pepa - Push It,Salt,hip-hop,0.00349
+182,ok,American Rejects - It Ends Ton,The All,1.0,1.0,57.4,256.0,American Rejects - The Last Song,The All,alternative,0.081
+192,ok,Boa Sorte / Good Luck,Vanessa Da Mata,1.0,1.0,0.4,279.0,Boa Sorte _ Good Luck,Vanessa Da Mata,other,0.000463
+195,ok,You're Gonna Miss,Ashanti,1.0,1.0,0.2,350.0,You're Gonna Miss,Ashanti,pop,7.47e-06
+202,ok,Crying Like a Church on Monday,New Radicals,1.0,1.0,0.2,185.0,Crying Like A Church On Monday,New Radicals,rock,5.79e-05
+204,ok,Emitiendo,Macaco,1.0,1.0,0.0,53.0,Emitiendo,Macaco,other,0.0494
+205,ok,Unholy Confessions,Avenged Sevenfold,1.0,1.0,0.0,253.0,Unholy Confessions,Avenged Sevenfold,metal,0.00103
+206,ok,Makes Me Wonder,Maroon 5,1.0,1.0,0.1,373.0,Makes Me Wonder,Maroon 5,pop,0.000358
+207,ok,The Bunker,Beirut,1.0,1.0,0.2,80.0,The Bunker,Beirut,country,0.0119
+208,ok,The News,Jack Johnson,1.0,1.0,0.0,152.0,The News,Jack Johnson,other,0.00364
+209,ok,Piggy,Nine Inch Nails,1.0,1.0,0.4,244.0,Piggy,Nine Inch Nails,rock,0.396
+216,ok,A Life Worth Living,Aereogramme,1.0,1.0,0.3,214.0,A Life Worth Living,Aereogramme,rock,0.0116
+222,ok,Kids In America,Cascada,1.0,1.0,0.0,259.0,Kids In America,Cascada,other,0.0
+223,ok,The Dream of The Dolphin,Enigma,1.0,1.0,0.4,27.0,The Dream Of The Dolphin,Enigma,new age,0.565
+228,ok,In The Summertime,The Rural Alberta Advantage,1.0,1.0,0.3,181.0,In The Summertime,The Rural Alberta Advantage,indie,0.00293
+233,ok,Ses Monuments,Sea Wolf,1.0,1.0,0.5,231.0,Ses Monuments,Sea Wolf,pop,0.0232
+239,ok,Let Me Kiss You,Morrissey,1.0,1.0,0.0,125.0,Let Me Kiss You,Morrissey,alternative,0.0018
+243,ok,Queer Fellow,Paul Kalkbrenner,1.0,1.0,0.0,75.0,Queer Fellow,Paul Kalkbrenner,electronic,0.899
+245,ok,Secret Lovers,Atlantic Starr,1.0,1.0,1.1,337.0,Secret Lovers,Atlantic Starr,rnb,1.15e-06
+257,ok,Bow Down,Westside Connection,1.0,1.0,0.2,641.0,Bow Down,Westside Connection,hip-hop,0.0
+258,ok,Last Night,Traveling Wilburys,1.0,1.0,0.2,225.0,Last Night,Traveling Wilburys,rock,0.000199
+264,ok,In the Sun,She,1.0,1.0,0.4,135.0,In The Sun,She & Him,indie,0.00646
+266,ok,Alright,Darius Rucker,1.0,1.0,0.0,312.0,Alright,Darius Rucker,country,0.0
+268,ok,Professional Party People,Basshunter,1.0,1.0,0.0,72.0,Professional Party People,Basshunter,other,0.91
+269,ok,These Days,The Black Keys,1.0,1.0,0.0,156.0,These Days,The Black Keys,jazz,0.0038
+273,ok,Desire,Ryan Adams,1.0,1.0,0.3,91.0,Desire,Ryan Adams,other,7.709999999999999e-05
+275,ok,Born In The 50's,The Police,1.0,1.0,0.5,249.0,Born In The 50's,The Police,rock,0.000744
+276,instrumental,Catch Me If You Can,John Williams,1.0,1.0,0.0,0.0,Catch Me If You Can,John Williams,other,0.6859999999999999
+279,ok,Must Be Dreaming,Frou Frou,1.0,1.0,0.0,239.0,Must Be Dreaming,Frou Frou,electronic,1.96e-05
+282,ok,Nobody’s Perfect,Hannah Montana,0.97,1.0,0.0,455.0,Nobody's Perfect,Hannah Montana,pop,3.49e-06
+283,ok,Battle,Colbie Caillat,1.0,1.0,0.0,239.0,Battle,Colbie Caillat,pop,1.53e-05
+285,instrumental,Weather Storm,Craig Armstrong,1.0,1.0,0.4,0.0,Weather Storm,Craig Armstrong,electronic,0.647
+289,ok,Tire Swing,Kimya Dawson,1.0,1.0,0.0,338.0,Tire Swing,Kimya Dawson,indie,5.379999999999999e-05
+297,ok,Sad Song,Au Revoir Simone,1.0,1.0,0.2,156.0,Sad Song,Au Revoir Simone,indie,0.72
+300,ok,Like a stone,Audioslave (Audioslave),1.0,1.0,0.0,209.0,Like A Stone,Audioslave,rock,0.0
+303,ok,You're the One,The Black Keys,1.0,1.0,0.2,58.0,You're The One,The Black Keys,jazz,0.00186
+309,not_found,,,,,,,Milonga Del Marinero Y El Capitán,Los Rodriguez,rock,0.0002569999999999
+312,ok,"Hell On The Heart (Live At Mts Centre, Winnipeg, Mb, March 7, 2017)",Eric Church,1.0,1.0,0.4,267.0,Hell On The Heart,Eric Church,country,0.000837
+315,instrumental,Carnivores Unite,Blockhead,1.0,1.0,0.0,0.0,Carnivores Unite,Blockhead,electronic,0.777
+319,ok,Mr. Marley,Damian “Jr. Gong” Marley,1.0,1.0,17.3,335.0,Mr. Marley,Damian _Jr. Gong_ Marley,reggae,0.0
+320,ok,Digging The Grave,Faith No More,1.0,1.0,0.2,183.0,Digging The Grave,Faith No More,metal,0.00207
+325,ok,Where the Rain Grows,Helloween,1.0,1.0,0.3,206.0,Where The Rain Grows,Helloween,metal,0.21
+327,ok,This Tornado Loves You,Neko Case,1.0,1.0,0.0,269.0,This Tornado Loves You,Neko Case,indie,2.35e-06
+329,ok,Boys Don't Cry,The Cure,1.0,1.0,1.0,199.0,Boys Don't Cry,The Cure,alternative,0.0
+332,ok,Dance Away,Roxy Music,1.0,1.0,0.3,223.0,Dance Away,Roxy Music,rock,0.000112
+333,ok,A Night to Remember,High School Musical Cast,1.0,1.0,0.0,477.0,A Night To Remember,High School Musical Cast,other,6.62e-06
+341,ok,Jungle Man,Red Hot Chili Peppers,1.0,1.0,0.1,189.0,Jungle Man,Red Hot Chili Peppers,rnb,0.4379999999999999
+342,ok,Hearts on Fire,Cut Copy,1.0,1.0,0.5,243.0,Hearts On Fire,Cut Copy,electronic,0.907
+344,ok,The Rose (The Rose),Bette Midler,1.0,1.0,0.4,144.0,The Rose,Bette Midler,pop,0.0
+349,ok,Easy,Faith No More,1.0,1.0,1.0,99.0,Easy,Faith No More,alternative,0.000799
+356,ok,Midnight In A Perfect World,DJ Shadow,1.0,1.0,0.4,78.0,Midnight In A Perfect World,DJ Shadow,electronic,0.6609999999999999
+360,ok,Doesn't Mean Anything,Alicia Keys,1.0,1.0,0.4,258.0,Doesn't Mean Anything,Alicia Keys,rnb,0.000285
+361,ok,Fog,Radiohead,1.0,1.0,0.4,75.0,Fog,Radiohead,alternative,0.447
+363,instrumental,Unspoken,Four Tet,1.0,1.0,0.0,0.0,Unspoken,Four Tet,electronic,0.654
+364,ok,Elegant Disasters,Electric President,1.0,1.0,0.5,238.0,Elegant Disasters,Electric President,pop,0.89
+367,instrumental,Chameleon,Trentemøller,1.0,1.0,0.2,0.0,Chameleon,Trentemøller,electronic,0.914
+372,ok,Frances The Mute,The Mars Volta,1.0,1.0,441.8,367.0,Frances The Mute,The Mars Volta,rock,0.00927
+373,not_found,,,,,,,Blessed Be Your Name,Tower Lights、Beth Redman、Matt Redman,other,0.016
+375,ok,She's Out Of My Life,Michael Jackson,1.0,1.0,0.3,139.0,She's Out Of My Life,Michael Jackson,pop,0.000212
+384,ok,Happy Boys & Girls,Aqua,1.0,1.0,0.0,455.0,Happy Boys & Girls,Aqua,other,0.122
+388,ok,Under Control - Album Version,Parachute,1.0,1.0,0.0,332.0,Under Control,Parachute,rock,0.0
+390,ok,Candy Rain,Soul For Real,1.0,1.0,2.5,231.0,Candy Rain,Soul For Real,rnb,4.11e-06
+395,ok,I Should Be...,Dru Hill,1.0,1.0,0.4,505.0,I Should Be...,Dru Hill,rnb,0.0
+397,ok,Inside Of You,Hoobastank,1.0,1.0,0.1,232.0,Inside Of You,Hoobastank,rock,0.0
+409,ok,Vienna,The Fray,1.0,1.0,0.1,165.0,Vienna ,The Fray,rock,0.000179
+411,ok,Beach Baby,Bon Iver,1.0,1.0,0.1,51.0,Beach Baby,Bon Iver,country,0.42
+414,ok,Cold As You,Taylor Swift,1.0,1.0,0.0,249.0,Cold As You,Taylor Swift,country,0.0
+418,ok,Shoo-Be-Doo-Be-Doo-Da-Day,Michael Jackson,1.0,1.0,0.3,196.0,Shoo Be Doo Be Doo Da Day,Michael Jackson,pop,3.02e-06
+422,ok,Love Letters,Diana Krall,1.0,1.0,0.3,119.0,Love Letters,Diana Krall,jazz,0.245
+427,ok,Industrial Revolution (Paused),Immortal Technique,1.0,1.0,0.0,547.0,Industrial Revolution,Immortal Technique,hip-hop,0.0
+428,ok,Good Lovin' Gone Bad,Bad Company,1.0,1.0,0.4,269.0,Good Lovin' Gone Bad,Bad Company,rock,0.00146
+429,not_found,,,,,,,Walk - Don't Run,The Ventures,rock,0.914
+434,instrumental,We’re No Here,Mogwai,0.96,1.0,1.2,0.0,We're No Here,Mogwai,rock,0.7929999999999999
+439,ok,Losing My Mind,Maroon 5,1.0,1.0,0.1,338.0,Losing My Mind,Maroon 5,pop,0.0
+440,ok,Stronger,Britney Spears,1.0,1.0,0.0,224.0,Stronger,Britney Spears,pop,0.000437
+442,ok,White Winter Hymnal,Fleet Foxes,1.0,1.0,0.0,187.0,White Winter Hymnal,Fleet Foxes,country,0.0
+451,ok,My Father's Eyes,Eric Clapton,1.0,1.0,0.1,281.0,My Father's Eyes,Eric Clapton,rock,0.00028
+461,ok,Watercolour,Pendulum,1.0,1.0,0.1,246.0,Watercolour,Pendulum,electronic,0.039
+465,ok,Carbon Monoxide,Cake,1.0,1.0,0.0,159.0,Carbon Monoxide,Cake,rock,0.0
+468,ok,Livin On A Prayer,Bon Jovi,1.0,1.0,0.3,294.0,Livin' On A Prayer,Bon Jovi,rock,0.000214
+469,ok,Pax Deorum,Enya,1.0,1.0,0.2,182.0,Pax Deorum,Enya,new age,0.927
+471,ok,Alone Again Or,Love,1.0,1.0,0.3,110.0,Alone Again Or,Love,rock,0.000223
+480,ok,Since U Been Gone,Kelly Clarkson,1.0,1.0,0.0,280.0,Since U Been Gone,Kelly Clarkson,pop,0.0603
+490,ok,Cuts Like A Knife,Bryan Adams,1.0,1.0,100.2,340.0,Cuts Like A Knife,Bryan Adams,rock,0.0
+491,ok,Everybody Loves Me,OneRepublic,1.0,1.0,0.1,347.0,Everybody Loves Me,OneRepublic,alternative,0.0
+493,ok,Sympathique,Pink Martini,1.0,1.0,0.2,170.0,Sympathique,Pink Martini,jazz,0.0
+499,ok,Heartbeat,Scouting for Girls,1.0,1.0,23.3,351.0,Heartbeat,Scouting for Girls,rnb,0.000236
+504,ok,Superfreak,BeatFreakz,1.0,1.0,0.5,231.0,Superfreak,Beatfreakz,electronic,6.35e-06
+506,ok,Better Off Alone,Alice Deejay,1.0,1.0,0.2,101.0,Better Off Alone,Alice Deejay,other,0.769
+507,ok,Fallen Embers,Enya,1.0,1.0,0.4,95.0,Fallen Embers,Enya,new age,0.564
+508,ok,Lady in Black,Ensiferum,1.0,1.0,1.2,281.0,Lady In Black,Ensiferum,metal,0.0219
+510,ok,Mr. Soul,Buffalo Springfield,1.0,1.0,0.4,197.0,Mr. Soul,Buffalo Springfield,rock,6.48e-06
+514,ok,Bleed Like Me,Garbage,1.0,1.0,0.5,322.0,Bleed Like Me,Garbage,alternative,0.0014199999999999
+516,ok,Fear And Love,Morcheeba,1.0,1.0,0.1,191.0,Fear And Love,Morcheeba,electronic,0.000587
+517,ok,Home For A Rest,Spirit Of The West,1.0,1.0,0.0,378.0,Home For A Rest,Spirit of the West,country,0.0
+518,ok,Mind's Eye,Wolfmother,1.0,1.0,0.2,217.0,Mind's Eye,Wolfmother,rock,0.00126
+520,ok,My Immortal,EvaneScence,1.0,1.0,0.5,246.0,My Immortal,Evanescence,rock,0.0
+523,ok,Love,Keyshia Cole,1.0,1.0,0.3,299.0,Love,Keyshia Cole,rnb,0.0
+524,ok,Louder Than Thunder,The Devil Wears Prada,1.0,1.0,0.0,139.0,Louder Than Thunder,The Devil Wears Prada,metal,0.0
+529,ok,Where the Hood At?,DMX,1.0,1.0,0.3,1077.0,Where The Hood At,DMX,hip-hop,0.0
+532,ok,The Likes Of You Again,Flogging Molly,1.0,1.0,0.5,468.0,The Likes Of You Again,Flogging Molly,rock,0.131
+541,ok,Hay Un Son,Orishas,1.0,1.0,0.1,444.0,Hay Un Son,Orishas,reggae,0.0
+544,ok,Crosses,José González,1.0,1.0,1.8,135.0,Crosses,José González,other,0.0235
+548,ok,What Goes Around..Comes Around,Justin Timberlake,1.0,1.0,0.4,737.0,What Goes Around...comes Around,Justin Timberlake,pop,0.0010199999999999
+550,ok,Oh Jungleland,Simple Minds,1.0,1.0,0.1,387.0,Oh Jungleland,Simple Minds,rock,0.000821
+555,ok,Blood Bank,Bon Iver,1.0,1.0,19.1,198.0,Blood Bank,Bon Iver,indie,0.42
+558,ok,Almeno tu nell’universo,Elisa,0.98,1.0,0.0,178.0,Almeno Tu Nell'universo,Elisa,other,6.37e-05
+562,ok,Sweet About Me,Gabriella Cilmi,1.0,1.0,0.1,247.0,Sweet About Me,Gabriella Cilmi,pop,0.0
+565,ok,Stand Up,Flobots,1.0,1.0,0.0,742.0,Stand Up,Flobots,hip-hop,0.00022
+571,ok,Valerie,Amy Winehouse,1.0,1.0,0.3,314.0,Valerie,Amy Winehouse,rnb,0.0
+576,ok,Chapel Of Love,The Dixie Cups,1.0,1.0,0.1,182.0,Chapel Of Love,The Dixie Cups,other,0.0
+578,ok,Bonita Applebum,A Tribe Called Quest,1.0,1.0,0.2,345.0,Bonita Applebum,A Tribe Called Quest,hip-hop,0.0239
+588,ok,Graduation Day,Kanye West,1.0,1.0,0.0,207.0,Graduation Day,Kanye West,hip-hop,2.1e-06
+591,not_found,,,,,,,Old Song,Max Richter,other,0.779
+594,ok,She Moves In Her Own Way,The Kooks,1.0,1.0,0.3,300.0,She Moves In Her Own Way,The Kooks,indie,0.0
+597,ok,Swim,Surfer Blood,1.0,1.0,0.0,144.0,Swim,Surfer Blood,rock,0.000855
+598,ok,6 My Oldest Memory,Bowerbirds,0.94,1.0,0.1,208.0,My Oldest Memory,Bowerbirds,country,0.000754
+600,ok,TKO,Le Tigre,1.0,1.0,0.1,222.0,Tko,Le Tigre,electronic,0.000198
+602,ok,Dogs,Damien Rice,1.0,1.0,0.0,255.0,Dogs,Damien Rice,other,0.00108
+603,ok,Thinking Of You -  (from Thinking Of You),Katy Perry,1.0,1.0,0.4,326.0,Thinking Of You,Katy Perry,pop,0.0
+604,ok,Sixteen,No Doubt,1.0,1.0,0.0,226.0,Sixteen,No Doubt,rock,3.99e-05
+605,ok,Haunted,Evanescence,1.0,1.0,0.4,102.0,Haunted,Evanescence,rock,0.00449
+609,ok,Pity For A Dime,Creed,1.0,1.0,0.0,212.0,Pity For A Dime,Creed,rock,0.000236
+613,ok,Money On My Mind,Lil Wayne,1.0,1.0,0.0,821.0,Money On My Mind,Lil Wayne,hip-hop,0.0
+619,ok,Crepuscule with Nellie,Thelonious Monk,1.0,1.0,3.6,440.0,Crepuscule With Nellie,"Thelonious Monk,Thelonious Monk Septet",jazz,0.561
+621,ok,Come See About Me,The Supremes,1.0,1.0,2.1,236.0,Come See About Me,The Supremes,rnb,1.04e-06
+627,ok,Love Rain,Jill Scott,1.0,1.0,0.1,486.0,Love Rain,Jill Scott,rnb,0.000285
+629,ok,10 act nice and gentle,The Black Keys,0.93,1.0,0.0,101.0,Act Nice And Gentle,The Black Keys,jazz,0.000302
+634,ok,Cubism Dream,Local Natives,1.0,1.0,0.0,215.0,Cubism Dream,Local Natives,indie,0.0106
+635,ok,Tourniquet,Evanescence,1.0,1.0,0.1,160.0,Tourniquet,Evanescence,rock,0.0107
+638,ok,Blind,Jars of Clay,1.0,1.0,0.0,81.0,Blind,Jars Of Clay,other,0.000428
+639,ok,Ripcord,Radiohead,1.0,1.0,0.0,91.0,Ripcord,Radiohead,alternative,0.358
+649,ok,Whatever It Takes,Lifehouse,1.0,1.0,0.0,250.0,Whatever It Takes,Lifehouse,alternative,0.0
+652,ok,My Slumbering Heart,Rilo Kiley,1.0,1.0,0.0,299.0,My Slumbering Heart,Rilo Kiley,indie,0.00627
+659,ok,Injection,Rise Against,1.0,1.0,0.0,307.0,Injection,Rise Against,rock,8.13e-05
+667,ok,Whereabouts Unknown,Rise Against,1.0,1.0,0.1,232.0,Whereabouts Unknown,Rise Against,rock,0.0762
+672,ok,Get Ready,Flipsyde,1.0,1.0,0.1,416.0,Get Ready,Flipsyde,hip-hop,1.07e-06
+673,ok,The Red Telephone,Love,1.0,1.0,0.3,208.0,The Red Telephone,Love,rock,8.159999999999999e-05
+676,ok,My Happy Ending,Avril Lavigne,1.0,1.0,0.4,381.0,,,,
+677,ok,Monkey 23,The Kills,1.0,1.0,0.0,88.0,Monkey 23,The Kills,rock,0.536
+680,instrumental,Sweet Escape,Paul Cardall,1.0,1.0,0.0,0.0,Sweet Escape,Paul Cardall,other,0.831
+689,ok,Radio Broadcast,Wax Tailor,1.0,1.0,0.0,103.0,Radio Broadcast,Wax Tailor,other,0.00777
+697,ok,Crazy,Aerosmith,1.0,1.0,0.3,322.0,Crazy,Aerosmith,rock,2.79e-06
+699,not_found,,,,,,,Now There's That Fear Again,Múm,other,0.8370000000000001
+706,ok,Can't Keep,Pearl Jam,1.0,1.0,39.1,103.0,Can't Keep,Pearl Jam,rock,0.3339999999999999
+707,ok,The Good Left Undone,Rise Against,1.0,1.0,0.0,318.0,The Good Left Undone,Rise Against,rock,0.0
+709,instrumental,Epona,ENYA,1.0,1.0,0.0,0.0,Epona,Enya,new age,0.916
+712,ok,Nice to Fit In,Josh Rouse,1.0,1.0,0.3,187.0,Nice To Fit In,Josh Rouse,indie,0.000227
+716,not_found,,,,,,,Te Extraño,Xtreme,other,0.0
+717,not_found,,,,,,,I'm Not In Love,Charly García,rock,1.3699999999999998e-05
+719,ok,This Is Hardcore,Pulp,1.0,1.0,0.3,270.0,This Is Hardcore,Pulp,pop,0.00062
+720,ok,Knocking On Forbidden Doors,Enigma,1.0,1.0,0.3,36.0,Knocking On Forbidden Doors,Enigma,new age,0.746
+723,ok,This Devil's Workday,Modest Mouse,1.0,1.0,0.0,224.0,This Devil's Workday ,Modest Mouse,rock,0.0
+726,ok,Kid,Amos Lee,1.0,1.0,0.1,233.0,Kid,Amos Lee,country,0.0
+727,ok,Personal,Stars,1.0,1.0,0.0,282.0,Personal,Stars,pop,0.0733
+731,ok,Paradise,Sade,1.0,1.0,0.5,179.0,Paradise,Sade,rnb,0.39
+736,ok,The Devil,PJ Harvey,1.0,1.0,0.0,87.0,The Devil,PJ Harvey,alternative,0.0363
+739,ok,Planet Caravan,Black Sabbath,1.0,1.0,1.5,71.0,Planet Caravan,Black Sabbath,metal,0.897
+741,ok,I Touch Myself,Divinyls,1.0,1.0,0.4,335.0,I Touch Myself,Divinyls,pop,7.47e-06
+742,ok,Distance And Time,Alicia Keys,1.0,1.0,0.0,326.0,Distance And Time,Alicia Keys,rnb,0.00238
+743,ok,Eu Quero Alguém,Cazuza,1.0,1.0,0.0,155.0,Eu Quero Alguém,Cazuza,other,0.0004089999999999
+744,ok,Photograph,Weezer,1.0,1.0,0.0,205.0,Photograph,Weezer,rock,0.00145
+752,ok,Proceed,The Roots,1.0,1.0,0.0,463.0,Proceed,The Roots,hip-hop,0.0
+754,ok,Thriller,Michael Jackson,1.0,1.0,18.2,513.0,Thriller,Michael Jackson,pop,0.0158
+757,ok,The Darkest Night Of All,Lisa Germano,1.0,1.0,0.1,128.0,The Darkest Night Of All,Lisa Germano,alternative,0.0136
+759,ok,Let Me See,Morcheeba,1.0,1.0,0.2,164.0,Let Me See,Morcheeba,electronic,0.5660000000000001
+761,ok,Bloodstream,Stateless,1.0,1.0,0.0,188.0,Bloodstream,Stateless,electronic,0.00306
+768,ok,505,Arctic Monkeys,1.0,1.0,0.4,206.0,505,Arctic Monkeys,rock,7.780000000000001e-05
+776,ok,Love Me Girl,Yeasayer,1.0,1.0,0.5,201.0,Love Me Girl,Yeasayer,electronic,0.0334
+780,ok,Doin’ My Thing,Luke Bryan,1.0,1.0,6.4,260.0,Doin' My Thing,Luke Bryan,country,0.0
+784,ok,What It Look Like,Spank Rock,1.0,1.0,0.1,639.0,What It Look Like,Spank Rock,hip-hop,0.0
+786,ok,I Buried A Bone,Blind Pilot,1.0,1.0,0.0,140.0,I Buried A Bone,Blind Pilot,country,0.00129
+789,ok,Take Me As I Am,Sugarland,1.0,1.0,0.3,174.0,Take Me As I Am,Sugarland,country,0.0001139999999999
+790,ok,Daffodil Lament,The Cranberries,1.0,1.0,0.0,191.0,Daffodil Lament,The Cranberries,alternative,0.125
+791,ok,The Beer (Paused),Kimya Dawson,1.0,1.0,0.0,500.0,The Beer,Kimya Dawson,other,0.0
+793,ok,Bala Bay Inn,Valley Of The Giants,1.0,1.0,1.5,191.0,Bala Bay Inn,Valley of the Giants,rock,0.0347
+795,ok,Three Hours,Nick Drake,1.0,1.0,0.4,129.0,Three Hours,Nick Drake,country,0.735
+796,ok,Otherwise,Morcheeba,1.0,1.0,0.2,304.0,Otherwise,Morcheeba,electronic,5.32e-06
+807,ok,Underground,Ben Folds Five,1.0,1.0,0.3,312.0,Underground,Ben Folds Five,rock,1.11e-05
+812,not_found,,,,,,,Night Of The Iguana,The Cinematic Orchestra,jazz,0.368
+814,ok,I'll Be There for You,The Rembrandts,1.0,1.0,0.4,282.0,I'll Be There For You,The Rembrandts,pop,0.0
+816,ok,I'm All Over It,Jamie Cullum,1.0,1.0,0.1,290.0,I'm All Over It,Jamie Cullum,jazz,0.0
+818,not_found,,,,,,,Brokeback Mountain 1,Gustavo Santaolalla,other,0.58
+820,ok,Riverside,Sidney Samson,1.0,1.0,0.7,34.0,Riverside,Sidney Samson,electronic,0.894
+822,ok,Wonderwall,Ryan Adams,1.0,1.0,0.3,243.0,Wonderwall,Ryan Adams,other,0.00398
+823,ok,Hello,Evanescence,1.0,1.0,0.0,80.0,Hello,Evanescence,rock,0.000138
+826,ok,Lazy Jane,Steve Camp,1.0,1.0,0.4,255.0,Lazy Jane,STEVE CAMP,rock,3.5600000000000005e-05
+835,ok,Slide Show,Travis,1.0,1.0,0.0,428.0,Slide Show,Travis,pop,7.45e-06
+839,ok,Your Picture,Camera Obscura,1.0,1.0,0.0,195.0,Your Picture,Camera Obscura,indie,0.0978
+843,ok,Mia,DJ Khaled feat. Lil Wayne,1.0,1.0,0.4,94.0,Mia,"DJ Khaled,Lil Wayne",hip-hop,0.0
+848,ok,Day and Night,Billie Piper,1.0,1.0,0.2,319.0,Day And Night,Billie Piper,pop,0.000132
+862,ok,Whistle For Will,Hot Chip,1.0,1.0,0.1,48.0,Whistle For Will,Hot Chip,electronic,0.00251
+863,ok,Life In Technicolor II,Coldplay,1.0,1.0,0.1,143.0,Life In Technicolor Ii,Coldplay,pop,5.16e-05
+868,ok,Red Dirt Road,Brooks & Dunn,1.0,0.71,0.4,335.0,Red Dirt Road,Brooks & Dunn,country,0.000117
+872,ok,Oh Timbaland,Timbaland,1.0,1.0,0.0,516.0,Oh Timbaland,Timbaland,hip-hop,0.0
+873,ok,Ty Cobb,Soundgarden,1.0,1.0,0.0,248.0,Ty Cobb,Soundgarden,rock,0.426
+874,ok,The Privateers,Andrew Bird,1.0,1.0,0.1,160.0,The Privateers,Andrew Bird,indie,2.69e-05
+875,ok,Sullen Girl,Fiona Apple,1.0,1.0,0.0,151.0,Sullen Girl,Fiona Apple,alternative,0.115
+876,not_found,,,,,,,Overtime,Girl Talk,hip-hop,6.29e-06
+878,instrumental,Enter Sandman,Apocalyptica,1.0,1.0,0.0,0.0,Enter Sandman,Apocalyptica,metal,0.927
+883,ok,When You're Gone,Avril Lavigne,1.0,1.0,0.5,303.0,When You're Gone,Avril Lavigne,pop,0.0
+886,ok,Tied Together With a Smile,Taylor Swift,1.0,1.0,0.1,253.0,Tied Together With A Smile,Taylor Swift,country,0.0
+897,ok,Freak Train,Kurt Vile,1.0,1.0,0.1,180.0,Freak Train,Kurt Vile,indie,0.422
+898,instrumental,D Song,Bonobo,1.0,1.0,0.3,0.0,D Song,Bonobo,electronic,0.861
+900,ok,Tits on the Radio,Scissor Sisters,1.0,1.0,0.0,252.0,Tits On The Radio,Scissor Sisters,pop,0.000205
+905,ok,Two Tribes,Frankie Goes to Hollywood,1.0,1.0,0.4,212.0,Two Tribes,Frankie Goes To Hollywood,other,0.294
+908,ok,A Moment Like This,Leona Lewis,1.0,1.0,0.3,275.0,A Moment Like This,Leona Lewis,pop,7.54e-06
+910,ok,﻿Let's Dance,﻿Miley Cyrus,1.0,1.0,0.0,376.0,Let's Dance,Miley Cyrus,pop,0.0135
+911,ok,Infected,Bad Religion,1.0,1.0,0.1,282.0,Infected,Bad Religion,rock,1.03e-05
+912,ok,Drones In The Valley,Cage The Elephant,1.0,1.0,0.0,278.0,Drones In The Valley,Cage The Elephant,indie,0.0
+914,ok,Almaz,Randy Crawford,1.0,1.0,0.2,176.0,Almaz,Randy Crawford,rnb,0.00296
+915,ok,Bad,U2,1.0,1.0,0.5,230.0,Bad,U2,rock,0.000637
+916,ok,Streets of London,Ralph McTell,1.0,1.0,0.4,321.0,Streets Of London ,Ralph McTell,country,7.6e-05
+917,ok,Tokyo Drift,Teriyaki Boyz,1.0,1.0,0.1,495.0,Tokyo Drift,Teriyaki Boyz,hip-hop,4.19e-05
+920,instrumental,Fuori dal mondo,Ludovico Einaudi,1.0,1.0,0.1,0.0,Fuori Dal Mondo,Ludovico Einaudi,other,0.804
+923,not_found,,,,,,,Metric Lips,The New Grass Revival,other,0.921
+924,ok,Fitter Happier,Radiohead,1.0,1.0,0.3,237.0,Fitter Happier,Radiohead,alternative,0.0036299999999999
+925,ok,Devil's Spoke,Laura Marling,1.0,1.0,0.2,246.0,Devil's Spoke,Laura Marling,country,0.00028
+934,instrumental,Revenge,James Horner,1.0,1.0,0.1,0.0,Revenge,James Horner,other,0.936
+936,ok,Shine On,The Kooks,1.0,1.0,0.2,151.0,Shine On,The Kooks,rock,0.0
+937,ok,More Than Words,Extreme,1.0,1.0,0.0,231.0,More Than Words,Extreme,other,0.0
+941,ok,You and Me,Plain White T's,1.0,1.0,0.0,237.0,You And Me,Plain White T's,rock,0.0
+945,ok,Ho Ho Hopefully,The Maine,1.0,1.0,0.2,318.0,Ho Ho Hopefully,The Maine,other,0.0
+946,ok,Ride The Lightning,Metallica,1.0,1.0,86.0,216.0,Ride The Lightning,Metallica,metal,0.00349
+947,ok,Friend of a Friend,Foo Fighters,1.0,1.0,0.2,125.0,Friend Of A Friend,Foo Fighters,other,0.0145
+951,ok,Roses Are Red,Aqua,1.0,1.0,0.2,429.0,Roses Are Red,Aqua,other,0.017
+954,ok,Honeybee,The Wallflowers,1.0,1.0,0.0,227.0,Honeybee,The Wallflowers,jazz,0.00379
+955,ok,False Knight on the Road,Fleet Foxes,1.0,1.0,0.0,243.0,False Knight On The Road,Fleet Foxes,country,3.92e-05
+956,ok,Blue Alert,Madeleine Peyroux,1.0,1.0,0.1,212.0,Blue Alert,Madeleine Peyroux,jazz,0.000789
+957,ok,Ironmasters,The Men They Couldn't Hang,1.0,1.0,0.1,341.0,Ironmasters,The Men They Couldn't Hang,other,4.74e-05
+962,not_found,,,,,,,I Repeat,Weeping Tile,pop,0.0481
+965,not_found,,,,,,,Christine,Jorn,rock,0.306
+972,ok,Blood On The Motorway,DJ Shadow,1.0,1.0,0.1,154.0,Blood On The Motorway,DJ Shadow,electronic,0.631
+974,ok,Stacy's Mom,Fountains of Wayne,1.0,1.0,0.0,354.0,Stacy's Mom,Fountains Of Wayne,pop,1.7800000000000002e-05
+975,ok,Teach U a Lesson,Robin Thicke,1.0,1.0,0.0,267.0,Teach U A Lesson,Robin Thicke,rnb,0.0358
+977,ok,Clumsy,Fergie,1.0,1.0,0.4,516.0,Clumsy,Fergie,pop,0.00042
+984,ok,Get Up,Washed Out,1.0,1.0,0.7,34.0,Get Up,Washed Out,indie,0.6579999999999999
+987,ok,What's So Bad About Feeling Good?,Wang Chung,1.0,1.0,0.2,285.0,What's So Bad About Feeling Good,Wang Chung,pop,1.46e-06
+994,ok,The Sprawl,Sonic Youth,1.0,1.0,0.2,222.0,The Sprawl,Sonic Youth,rock,0.546
+995,instrumental,Welcome to Lunar Industries,Clint Mansell,1.0,1.0,0.4,0.0,Welcome To Lunar Industries,Clint Mansell,other,0.89
+996,instrumental,P Is For Piano,Massive Attack,1.0,1.0,0.0,0.0,P Is For Piano ,Massive Attack,other,0.917
