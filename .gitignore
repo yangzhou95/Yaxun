@@ -5,3 +5,11 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .claude/
+.idea/
+
+# Agent collaboration logs: local only
+Claude.txt
+Codex.txt
+User_Claude.txt
+User_Codex.txt
+Agreement.txt
