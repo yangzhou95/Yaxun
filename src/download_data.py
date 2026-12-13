@@ -9,6 +9,8 @@ Usage:
 
 Needs `gdown` (in requirements.txt) for PMEmo, which is hosted on Google Drive.
 Re-running is safe: files already present with the right checksum are not downloaded again.
+Downloads must match the pinned checksum before they replace a local file or are extracted.
+--verify-only checks the pinned source files (including archives), then the extracted content.
 
 Resulting layout (about 2.6 GB with everything):
     data/emobank/emobank.csv
@@ -88,19 +90,25 @@ def sha256(path):
     return h.hexdigest()
 
 
-def fetch(url, dest):
+def fetch(url, dest, digest):
     tmp = dest.with_name(dest.name + ".part")
-    if url.startswith("gdrive:"):
-        try:
-            import gdown
-        except ImportError:
-            sys.exit("PMEmo is on Google Drive and needs gdown:  pip install gdown")
-        if gdown.download(id=url.split(":", 1)[1], output=str(tmp), quiet=True) is None:
-            raise RuntimeError("Google Drive download failed (quota or permissions)")
-    else:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(tmp, "wb") as f:
-            shutil.copyfileobj(r, f, 1 << 20)
-    tmp.replace(dest)
+    try:
+        if url.startswith("gdrive:"):
+            try:
+                import gdown
+            except ImportError:
+                sys.exit("PMEmo is on Google Drive and needs gdown:  pip install gdown")
+            if gdown.download(id=url.split(":", 1)[1], output=str(tmp), quiet=True) is None:
+                raise RuntimeError("Google Drive download failed (quota or permissions)")
+        else:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f, 1 << 20)
+        got = sha256(tmp)
+        if got != digest:
+            raise RuntimeError(f"checksum mismatch for {dest.name}: expected {digest}, got {got}; local file preserved")
+        tmp.replace(dest)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def unzip(path):
@@ -124,12 +132,7 @@ def download(name, data, skip):
             print(f"  have   {rel}")
         else:
             print(f"  fetch  {rel}", flush=True)
-            fetch(url, path)
-            got = sha256(path)
-            if got != digest:
-                # Not fatal: upstream may have published a new version. The content checks below still run.
-                print(f"  WARNING  {rel} checksum differs from the pinned one (upstream changed?)\n"
-                      f"           expected {digest}\n           got      {got}")
+            fetch(url, path, digest)
         if is_zip:
             unzip(path)
 
@@ -204,6 +207,21 @@ CHECKS = {"emobank": check_emobank, "emotify": check_emotify, "merge": check_mer
 
 
 def verify(name, data, skip):
+    hashes_ok = True
+    for rel, _, digest, _ in FILES[name]:
+        if rel in skip:
+            continue
+        try:
+            got = sha256(data / rel)
+        except OSError as e:
+            print(f"  FAIL   cannot check checksum for {rel}: {e}")
+            hashes_ok = False
+            continue
+        if got != digest:
+            print(f"  FAIL   checksum mismatch for {rel}: expected {digest}, got {got}")
+            hashes_ok = False
+    if not hashes_ok:
+        return False
     try:
         results = CHECKS[name](data, skip)
     except (OSError, IndexError, zipfile.BadZipFile) as e:

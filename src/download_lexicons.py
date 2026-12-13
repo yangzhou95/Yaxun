@@ -5,6 +5,7 @@ Usage:  python src/download_lexicons.py [--data-dir DIR]
 Result: DIR/lexicons/nrc_vad/NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt  (plus the zip and the
         other files in the archive). Re-running is safe: a zip that is already there with the
         right checksum is not downloaded again.
+Downloads with a different checksum are rejected before replacement or extraction.
 
 This does the same as `python src/download_data.py --only nrc_vad`, as a stand-alone script.
 AFINN and VADER need no download: their word lists come inside the `afinn` and `vaderSentiment`
@@ -48,11 +49,15 @@ def main():
         print(f"fetch  {URL}")
         part = archive.with_name(archive.name + ".part")           # write to a temporary file first
         request = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (research data download script)"})
-        with urllib.request.urlopen(request, timeout=120) as r, open(part, "wb") as f:
-            shutil.copyfileobj(r, f, 1 << 20)
-        part.replace(archive)
-        if sha256(archive) != SHA256:                              # 3. check the download
-            print("WARNING  checksum differs from the pinned one (the author may have published a new version)")
+        try:
+            with urllib.request.urlopen(request, timeout=120) as r, open(part, "wb") as f:
+                shutil.copyfileobj(r, f, 1 << 20)
+            got = sha256(part)                                    # 3. verify before replacing anything
+            if got != SHA256:
+                sys.exit(f"checksum mismatch: expected {SHA256}, got {got}; local archive preserved")
+            part.replace(archive)
+        finally:
+            part.unlink(missing_ok=True)
 
     dest = folder.resolve()                                        # 4. unzip next to the archive
     with zipfile.ZipFile(archive) as z:
