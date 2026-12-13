@@ -1,0 +1,4 @@
+# Extra packages for the Qwen scripts (src/qwen_*.py); a CUDA GPU is needed for the model steps.
+# Developed with torch 2.13, transformers 5.15. Models are read from the local Hugging Face cache.
+torch
+transformers
