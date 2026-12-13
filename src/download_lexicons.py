@@ -54,7 +54,8 @@ def main():
                 shutil.copyfileobj(r, f, 1 << 20)
             got = sha256(part)                                    # 3. verify before replacing anything
             if got != SHA256:
-                sys.exit(f"checksum mismatch: expected {SHA256}, got {got}; local archive preserved")
+                sys.exit(f"checksum mismatch: expected {SHA256}, got {got}; local archive preserved. "
+                         "This study requires the pinned version; review any upstream update before changing the pin.")
             part.replace(archive)
         finally:
             part.unlink(missing_ok=True)

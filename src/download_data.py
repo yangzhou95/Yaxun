@@ -10,7 +10,8 @@ Usage:
 Needs `gdown` (in requirements.txt) for PMEmo, which is hosted on Google Drive.
 Re-running is safe: files already present with the right checksum are not downloaded again.
 Downloads must match the pinned checksum before they replace a local file or are extracted.
---verify-only checks the pinned source files (including archives), then the extracted content.
+--verify-only checks the pinned source files (including archives), compares extracted files byte
+for byte with their archive members, then checks the dataset layout and table shapes.
 
 Resulting layout (about 2.6 GB with everything):
     data/emobank/emobank.csv
@@ -105,7 +106,8 @@ def fetch(url, dest, digest):
                 shutil.copyfileobj(r, f, 1 << 20)
         got = sha256(tmp)
         if got != digest:
-            raise RuntimeError(f"checksum mismatch for {dest.name}: expected {digest}, got {got}; local file preserved")
+            raise RuntimeError(f"checksum mismatch for {dest.name}: expected {digest}, got {got}; local file preserved. "
+                               "This study requires the pinned version; review any upstream update before changing the pin.")
         tmp.replace(dest)
     finally:
         tmp.unlink(missing_ok=True)
@@ -206,6 +208,33 @@ CHECKS = {"emobank": check_emobank, "emotify": check_emotify, "merge": check_mer
           "pmemo": check_pmemo, "nrc_vad": check_nrc_vad, "situnes": check_situnes}
 
 
+def verify_extracted(path):
+    """Compare the analysis inputs with the verified archive, without re-extracting or writing."""
+    dest = path.parent.resolve()
+    ok = True
+    with zipfile.ZipFile(path) as archive:
+        for member in archive.infolist():
+            if member.is_dir() or member.filename.startswith("__MACOSX/"):
+                continue
+            extracted = dest / member.filename
+            if not extracted.resolve().is_relative_to(dest):
+                raise RuntimeError(f"unsafe path in {path.name}: {member.filename}")
+            try:
+                with archive.open(member) as expected, extracted.open("rb") as actual:
+                    while True:
+                        chunk = expected.read(1 << 20)
+                        if chunk != actual.read(1 << 20):
+                            print(f"  FAIL   extracted file differs from pinned archive: {extracted}")
+                            ok = False
+                            break
+                        if not chunk:
+                            break
+            except OSError as e:
+                print(f"  FAIL   cannot verify extracted file {extracted}: {e}")
+                ok = False
+    return ok
+
+
 def verify(name, data, skip):
     hashes_ok = True
     for rel, _, digest, _ in FILES[name]:
@@ -214,7 +243,7 @@ def verify(name, data, skip):
         try:
             got = sha256(data / rel)
         except OSError as e:
-            print(f"  FAIL   cannot check checksum for {rel}: {e}")
+            print(f"  FAIL   cannot check checksum for {rel}: {e}; re-run without --verify-only to fetch the pinned source")
             hashes_ok = False
             continue
         if got != digest:
@@ -223,8 +252,11 @@ def verify(name, data, skip):
     if not hashes_ok:
         return False
     try:
+        for rel, _, _, is_zip in FILES[name]:
+            if is_zip and rel not in skip and not verify_extracted(data / rel):
+                return False
         results = CHECKS[name](data, skip)
-    except (OSError, IndexError, zipfile.BadZipFile) as e:
+    except (OSError, IndexError, zipfile.BadZipFile, RuntimeError) as e:
         print(f"  FAIL   could not read {name}: {e}")
         return False
     ok = True

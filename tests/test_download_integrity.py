@@ -69,6 +69,35 @@ class DownloadIntegrityTests(unittest.TestCase):
             dd.main()
         net.assert_not_called()
 
+    def test_verify_rejects_edited_extracted_values_despite_intact_archive(self):
+        payload = lexicon_zip("0.1")
+        archive = self.root / "sample.zip"
+        archive.write_bytes(payload)
+        with zipfile.ZipFile(archive) as z:
+            z.extractall(self.root)
+        extracted = self.root / "NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt"
+        extracted.write_text(extracted.read_text().replace("0.1", "0.9"))
+        spec = {"sample": [(archive.name, "unused", digest(payload), True)]}
+        with patch.dict(dd.FILES, spec), patch.dict(dd.CHECKS, {"sample": lambda *_: [("rows", 1, 1)]}):
+            self.assertFalse(dd.verify("sample", self.root, set()))
+        self.assertEqual(archive.read_bytes(), payload)
+        self.assertIn("0.9", extracted.read_text())  # verification must not repair or overwrite
+
+    def test_verify_archive_members_present_missing_and_source_missing(self):
+        payload = lexicon_zip()
+        archive = self.root / "sample.zip"
+        archive.write_bytes(payload)
+        with zipfile.ZipFile(archive) as z:
+            z.extractall(self.root)
+        extracted = self.root / "NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt"
+        spec = {"sample": [(archive.name, "unused", digest(payload), True)]}
+        with patch.dict(dd.FILES, spec), patch.dict(dd.CHECKS, {"sample": lambda *_: [("rows", 1, 1)]}):
+            self.assertTrue(dd.verify("sample", self.root, set()))
+            extracted.unlink()
+            self.assertFalse(dd.verify("sample", self.root, set()))
+            archive.unlink()
+            self.assertFalse(dd.verify("sample", self.root, set()))
+
     def test_lexicon_mismatch_never_extracts_changed_scores(self):
         archive = self.root / "lexicons/nrc_vad/NRC-VAD-Lexicon-v2.1.zip"
         archive.parent.mkdir(parents=True)
