@@ -1,0 +1,21 @@
+analysis,dimension,item,n,mean_change,mean_change_random_matched,share_in_expected_direction,share_larger_than_random,wilcoxon_p_vs_random,r_linear_vs_recomputed,label_sd_for_scale
+deletion test,valence,delete most positive 20% of lines,300,-0.0476,-0.0138,0.9733,0.9267,0.0000,0.5271,0.2326
+deletion test,valence,delete most negative 20% of lines,300,0.0362,-0.0071,0.9100,0.9500,0.0000,0.4574,0.2326
+deletion test,arousal,delete most positive 20% of lines,300,-0.0221,-0.0064,0.9567,0.8867,0.0000,0.6203,0.1365
+deletion test,arousal,delete most negative 20% of lines,300,0.0172,-0.0032,0.8400,0.9333,0.0000,0.5454,0.1365
+line-level agreement with lexicons,valence,"within-song Spearman, Qwen line score vs VADER",300,0.1822,,,,,,
+line-level agreement with lexicons,valence,"within-song Spearman, Qwen line score vs AFINN",300,0.1678,,,,,,
+line-level agreement with lexicons,valence,share of lines where VADER is exactly 0,10976,0.5220,,,,,,
+line-level agreement with lexicons,valence,SD of Qwen line score on VADER-silent lines / on all lines,5730,0.9629,,,,,,
+contrast pairs (invented text),valence,negation of a positive word: Qwen probe,12,0.4560,,1.0000,,,,
+contrast pairs (invented text),valence,negation of a positive word: AFINN,12,0.0000,,0.0000,,,,
+contrast pairs (invented text),valence,negation of a positive word: VADER,12,0.8905,,1.0000,,,,
+contrast pairs (invented text),valence,negation of a positive word: NRC-VAD,12,0.1229,,1.0000,,,,
+contrast pairs (invented text),valence,negation of a negative word: Qwen probe,12,0.2822,,1.0000,,,,
+contrast pairs (invented text),valence,negation of a negative word: AFINN,12,0.0000,,0.0000,,,,
+contrast pairs (invented text),valence,negation of a negative word: VADER,12,0.7027,,0.9167,,,,
+contrast pairs (invented text),valence,negation of a negative word: NRC-VAD,12,-0.0960,,0.0000,,,,
+contrast pairs (invented text),valence,"same key words, opposite context: Qwen probe",12,0.2131,,1.0000,,,,
+contrast pairs (invented text),valence,"same key words, opposite context: AFINN",12,0.8333,,0.3333,,,,
+contrast pairs (invented text),valence,"same key words, opposite context: VADER",12,0.4476,,0.5833,,,,
+contrast pairs (invented text),valence,"same key words, opposite context: NRC-VAD",12,0.1832,,0.9167,,,,

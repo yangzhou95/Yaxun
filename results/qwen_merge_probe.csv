@@ -1,0 +1,27 @@
+dimension,method,kind,pearson_r,ci_low,ci_high,layers_chosen,n
+valence,AFINN (raw score),"zero-shot score, no training",0.5472,0.5218,0.5724,,
+valence,VADER (raw score),"zero-shot score, no training",0.4926,0.4663,0.5175,,
+valence,NRC-VAD (raw score),"zero-shot score, no training",0.5423,0.5168,0.5663,,
+valence,GPT-5.5 zero-shot (raw score),"zero-shot score, no training",0.7886,0.7721,0.8042,,
+valence,"Lexicon features, Ridge",trained on MERGE folds,0.5854,0.5622,0.6078,,
+valence,"GPT-5.5 V/A/D, Ridge",trained on MERGE folds,0.7892,0.7723,0.8055,,
+valence,qwen25-0.5b probe (mean pooling),trained on MERGE folds,0.7288,0.7118,0.7455,15 16 16 15 15,
+valence,qwen25-0.5b probe (last-token pooling),"trained on MERGE folds, sensitivity",0.6613,0.6407,0.6801,24 24 24 24 24,
+valence,"qwen25-0.5b probe (mean pooling), songs cut at 1024 tokens",subset of the row above,0.7455,,,,67.0000
+valence,"qwen25-0.5b probe (mean pooling), songs not cut",subset of the row above,0.7280,,,,2501.0000
+valence,qwen3-8b probe (mean pooling),trained on MERGE folds,0.7752,0.7609,0.7897,21 21 21 18 21,
+valence,qwen3-8b probe (last-token pooling),"trained on MERGE folds, sensitivity",0.7144,0.6972,0.7307,36 36 36 36 36,
+valence,"qwen3-8b probe (mean pooling), songs cut at 1024 tokens",subset of the row above,0.7584,,,,67.0000
+valence,"qwen3-8b probe (mean pooling), songs not cut",subset of the row above,0.7748,,,,2501.0000
+arousal,NRC-VAD (raw score),"zero-shot score, no training",0.3415,0.3077,0.3735,,
+arousal,GPT-5.5 zero-shot (raw score),"zero-shot score, no training",0.6230,0.6020,0.6435,,
+arousal,"Lexicon features, Ridge",trained on MERGE folds,0.3386,0.3066,0.3726,,
+arousal,"GPT-5.5 V/A/D, Ridge",trained on MERGE folds,0.6442,0.6229,0.6641,,
+arousal,qwen25-0.5b probe (mean pooling),trained on MERGE folds,0.5957,0.5735,0.6188,24 24 24 24 24,
+arousal,qwen25-0.5b probe (last-token pooling),"trained on MERGE folds, sensitivity",0.5355,0.5088,0.5611,24 24 24 24 24,
+arousal,"qwen25-0.5b probe (mean pooling), songs cut at 1024 tokens",subset of the row above,0.3211,,,,67.0000
+arousal,"qwen25-0.5b probe (mean pooling), songs not cut",subset of the row above,0.5941,,,,2501.0000
+arousal,qwen3-8b probe (mean pooling),trained on MERGE folds,0.6202,0.5982,0.6417,36 36 36 36 30,
+arousal,qwen3-8b probe (last-token pooling),"trained on MERGE folds, sensitivity",0.5715,0.5489,0.5952,36 36 36 36 36,
+arousal,"qwen3-8b probe (mean pooling), songs cut at 1024 tokens",subset of the row above,0.3056,,,,67.0000
+arousal,"qwen3-8b probe (mean pooling), songs not cut",subset of the row above,0.6191,,,,2501.0000

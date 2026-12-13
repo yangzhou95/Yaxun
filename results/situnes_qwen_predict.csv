@@ -1,0 +1,49 @@
+model,held_out,target,ridge,features,r2_seed0,r2_mean,shuffles,gain_seed0,gain_mean,gain_min,gain_max,share_shuffles_gain_positive,boot_gain_ci95_low,boot_gain_ci95_high,boot_gain_ci975_low,boot_gain_ci975_high,permuted_gain_mean,permuted_gain_p95,permutation_p,passes_gate
+qwen25-0.5b,new songs,valence,alpha=1,F1 mood+audio,0.48726,0.48585,20,,,,,,,,,,,,,
+qwen25-0.5b,new songs,valence,alpha=1,Q1 +Qwen probe V/A,0.49219,0.49050,20,0.00492,0.00465,0.00164,0.00707,1.00000,-0.00993,0.01888,-0.01156,0.02083,-0.00225,0.00220,0.01990,False
+qwen25-0.5b,new songs,valence,alpha=1,Q2 +Qwen 8 PCs (in-fold),0.49498,0.49415,20,0.00771,0.00830,0.00081,0.01606,1.00000,-0.01918,0.03156,-0.02251,0.03404,-0.00712,0.00137,0.00995,False
+qwen25-0.5b,new songs,valence,alpha tuned in fold,F1 mood+audio,0.48725,0.48643,5,,,,,,,,,,,,,
+qwen25-0.5b,new songs,valence,alpha tuned in fold,Q1 +Qwen probe V/A,0.49188,0.48971,5,0.00463,0.00328,0.00165,0.00463,1.00000,,,,,,,,
+qwen25-0.5b,new songs,valence,alpha tuned in fold,Q2 +Qwen 8 PCs (in-fold),0.49519,0.49388,5,0.00793,0.00745,0.00428,0.00966,1.00000,,,,,,,,
+qwen25-0.5b,new songs,arousal,alpha=1,F1 mood+audio,0.45494,0.45277,20,,,,,,,,,,,,,
+qwen25-0.5b,new songs,arousal,alpha=1,Q1 +Qwen probe V/A,0.45265,0.44980,20,-0.00230,-0.00297,-0.00845,-0.00047,0.00000,-0.00712,0.00170,-0.00789,0.00247,-0.00163,0.00195,0.65672,False
+qwen25-0.5b,new songs,arousal,alpha=1,Q2 +Qwen 8 PCs (in-fold),0.45050,0.44698,20,-0.00445,-0.00579,-0.01031,-0.00277,0.00000,-0.01640,0.00628,-0.01858,0.00787,-0.00591,0.00102,0.33831,False
+qwen25-0.5b,new songs,arousal,alpha tuned in fold,F1 mood+audio,0.45498,0.45337,5,,,,,,,,,,,,,
+qwen25-0.5b,new songs,arousal,alpha tuned in fold,Q1 +Qwen probe V/A,0.45285,0.45068,5,-0.00214,-0.00268,-0.00479,-0.00197,0.00000,,,,,,,,
+qwen25-0.5b,new songs,arousal,alpha tuned in fold,Q2 +Qwen 8 PCs (in-fold),0.45091,0.44849,5,-0.00407,-0.00488,-0.00767,-0.00357,0.00000,,,,,,,,
+qwen25-0.5b,new listeners,valence,alpha=1,F1 mood+audio,0.47957,0.48095,20,,,,,,,,,,,,,
+qwen25-0.5b,new listeners,valence,alpha=1,Q1 +Qwen probe V/A,0.48556,0.48617,20,0.00599,0.00521,0.00210,0.00714,1.00000,-0.00767,0.01943,-0.00966,0.02172,-0.00033,0.00278,0.00995,False
+qwen25-0.5b,new listeners,valence,alpha=1,Q2 +Qwen 8 PCs (in-fold),0.48673,0.49164,20,0.00717,0.01069,0.00238,0.01509,1.00000,-0.01770,0.03044,-0.02103,0.03461,-0.00102,0.00500,0.01990,False
+qwen25-0.5b,new listeners,valence,alpha tuned in fold,F1 mood+audio,0.47963,0.48270,5,,,,,,,,,,,,,
+qwen25-0.5b,new listeners,valence,alpha tuned in fold,Q1 +Qwen probe V/A,0.48509,0.48768,5,0.00546,0.00498,0.00392,0.00590,1.00000,,,,,,,,
+qwen25-0.5b,new listeners,valence,alpha tuned in fold,Q2 +Qwen 8 PCs (in-fold),0.48711,0.49338,5,0.00748,0.01069,0.00748,0.01294,1.00000,,,,,,,,
+qwen25-0.5b,new listeners,arousal,alpha=1,F1 mood+audio,0.44789,0.44051,20,,,,,,,,,,,,,
+qwen25-0.5b,new listeners,arousal,alpha=1,Q1 +Qwen probe V/A,0.44553,0.43809,20,-0.00236,-0.00242,-0.00479,-0.00013,0.00000,-0.00721,0.00231,-0.00784,0.00345,-0.00058,0.00217,0.90547,False
+qwen25-0.5b,new listeners,arousal,alpha=1,Q2 +Qwen 8 PCs (in-fold),0.44513,0.43612,20,-0.00276,-0.00439,-0.00941,-0.00154,0.00000,-0.01376,0.00821,-0.01612,0.01003,-0.00257,0.00302,0.50746,False
+qwen25-0.5b,new listeners,arousal,alpha tuned in fold,F1 mood+audio,0.44792,0.43856,5,,,,,,,,,,,,,
+qwen25-0.5b,new listeners,arousal,alpha tuned in fold,Q1 +Qwen probe V/A,0.44566,0.43585,5,-0.00226,-0.00271,-0.00442,-0.00159,0.00000,,,,,,,,
+qwen25-0.5b,new listeners,arousal,alpha tuned in fold,Q2 +Qwen 8 PCs (in-fold),0.44534,0.43448,5,-0.00258,-0.00408,-0.00627,-0.00258,0.00000,,,,,,,,
+qwen3-8b,new songs,valence,alpha=1,F1 mood+audio,0.48726,0.48585,20,,,,,,,,,,,,,
+qwen3-8b,new songs,valence,alpha=1,Q1 +Qwen probe V/A,0.48788,0.48522,20,0.00062,-0.00062,-0.00523,0.00233,0.45000,-0.01243,0.01245,-0.01476,0.01404,-0.00226,0.00180,0.09950,False
+qwen3-8b,new songs,valence,alpha=1,Q2 +Qwen 8 PCs (in-fold),0.49530,0.49564,20,0.00804,0.00980,0.00327,0.01703,1.00000,-0.01959,0.03855,-0.02358,0.04260,-0.00699,0.00122,0.00498,False
+qwen3-8b,new songs,valence,alpha tuned in fold,F1 mood+audio,0.48725,0.48643,5,,,,,,,,,,,,,
+qwen3-8b,new songs,valence,alpha tuned in fold,Q1 +Qwen probe V/A,0.48759,0.48488,5,0.00034,-0.00155,-0.00326,0.00034,0.20000,,,,,,,,
+qwen3-8b,new songs,valence,alpha tuned in fold,Q2 +Qwen 8 PCs (in-fold),0.49549,0.49466,5,0.00824,0.00823,0.00386,0.01148,1.00000,,,,,,,,
+qwen3-8b,new songs,arousal,alpha=1,F1 mood+audio,0.45494,0.45277,20,,,,,,,,,,,,,
+qwen3-8b,new songs,arousal,alpha=1,Q1 +Qwen probe V/A,0.45226,0.44960,20,-0.00268,-0.00317,-0.00582,-0.00065,0.00000,-0.00799,0.00107,-0.00865,0.00147,-0.00148,0.00320,0.73134,False
+qwen3-8b,new songs,arousal,alpha=1,Q2 +Qwen 8 PCs (in-fold),0.44732,0.44471,20,-0.00762,-0.00806,-0.01327,-0.00370,0.00000,-0.01980,0.00318,-0.02237,0.00514,-0.00584,0.00153,0.67164,False
+qwen3-8b,new songs,arousal,alpha tuned in fold,F1 mood+audio,0.45498,0.45337,5,,,,,,,,,,,,,
+qwen3-8b,new songs,arousal,alpha tuned in fold,Q1 +Qwen probe V/A,0.45248,0.45074,5,-0.00250,-0.00263,-0.00403,-0.00137,0.00000,,,,,,,,
+qwen3-8b,new songs,arousal,alpha tuned in fold,Q2 +Qwen 8 PCs (in-fold),0.44775,0.44577,5,-0.00723,-0.00759,-0.01258,-0.00454,0.00000,,,,,,,,
+qwen3-8b,new listeners,valence,alpha=1,F1 mood+audio,0.47957,0.48095,20,,,,,,,,,,,,,
+qwen3-8b,new listeners,valence,alpha=1,Q1 +Qwen probe V/A,0.48140,0.48292,20,0.00183,0.00197,-0.00091,0.00338,0.95000,-0.00888,0.01153,-0.00988,0.01321,-0.00042,0.00286,0.12438,False
+qwen3-8b,new listeners,valence,alpha=1,Q2 +Qwen 8 PCs (in-fold),0.48763,0.49316,20,0.00806,0.01221,0.00275,0.01641,1.00000,-0.01787,0.03379,-0.02120,0.03918,-0.00095,0.00484,0.01990,False
+qwen3-8b,new listeners,valence,alpha tuned in fold,F1 mood+audio,0.47963,0.48270,5,,,,,,,,,,,,,
+qwen3-8b,new listeners,valence,alpha tuned in fold,Q1 +Qwen probe V/A,0.48093,0.48441,5,0.00130,0.00172,0.00073,0.00244,1.00000,,,,,,,,
+qwen3-8b,new listeners,valence,alpha tuned in fold,Q2 +Qwen 8 PCs (in-fold),0.48800,0.49430,5,0.00837,0.01161,0.00837,0.01439,1.00000,,,,,,,,
+qwen3-8b,new listeners,arousal,alpha=1,F1 mood+audio,0.44789,0.44051,20,,,,,,,,,,,,,
+qwen3-8b,new listeners,arousal,alpha=1,Q1 +Qwen probe V/A,0.44522,0.43739,20,-0.00266,-0.00312,-0.00487,-0.00066,0.00000,-0.00625,0.00054,-0.00679,0.00113,-0.00062,0.00174,0.92537,False
+qwen3-8b,new listeners,arousal,alpha=1,Q2 +Qwen 8 PCs (in-fold),0.44049,0.43359,20,-0.00740,-0.00692,-0.01035,-0.00359,0.00000,-0.01946,0.00240,-0.02103,0.00363,-0.00243,0.00275,0.95522,False
+qwen3-8b,new listeners,arousal,alpha tuned in fold,F1 mood+audio,0.44792,0.43856,5,,,,,,,,,,,,,
+qwen3-8b,new listeners,arousal,alpha tuned in fold,Q1 +Qwen probe V/A,0.44533,0.43531,5,-0.00259,-0.00325,-0.00475,-0.00250,0.00000,,,,,,,,
+qwen3-8b,new listeners,arousal,alpha tuned in fold,Q2 +Qwen 8 PCs (in-fold),0.44070,0.43178,5,-0.00722,-0.00677,-0.00792,-0.00479,0.00000,,,,,,,,
