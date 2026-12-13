@@ -42,7 +42,8 @@ python src/situnes_lyrics.py         # fetches SiTunes lyrics from lrclib.net in
   and the prediction benchmark work offline without a key.
 - LLM is OpenAI `gpt-5.5-2026-04-23`, chat completions, strict JSON schema output,
   `reasoning_effort="low"`, 1-9 scales, one request per song.
-- `data/` and `.venv/` are git-ignored. Lyrics are copyrighted: never commit them.
+- `data/` and `.venv/` are git-ignored, except the small SiTunes source files under `data/situnes/`
+  that are committed (not `data/situnes/lyrics/`). Lyrics are copyrighted: never commit them.
 - `results/llm/*.jsonl` are per-song caches of LLM ratings. Scripts skip songs already
   cached, so re-running costs nothing. Deleting them means paying again (about $20 total so far).
 - Offline SiTunes analysis: `python src/situnes_eval.py --song-scores results/situnes_song_scores.csv`.
@@ -52,7 +53,8 @@ python src/situnes_lyrics.py         # fetches SiTunes lyrics from lrclib.net in
   MERGE and PMEmo rating scripts still initialize an API client even if their cache is complete.
 - Offline prediction benchmark: `python src/situnes_predict.py`. It needs only the committed
   song-scores CSV and SiTunes Stage2/Stage3 interaction CSVs, with scikit-learn >=1.6.
-  Verification: `python -m unittest discover -s tests -v` for the 10 analysis/matching tests,
+  Verification: `python -m unittest discover -s tests -v` for 18 tests (10 analysis/matching, 8 download
+  integrity),
   then `python tests/test_situnes_predict.py` for the 12 benchmark tests (including real-data checks
   when local data are available). The two commands use different test discovery conventions.
 
@@ -71,7 +73,7 @@ python src/situnes_lyrics.py         # fetches SiTunes lyrics from lrclib.net in
 
 | Script | Purpose | Main outputs in `results/` |
 |---|---|---|
-| `download_data.py` | Download and verify all datasets (`--only`, `--verify-only`, `--no-audio`) | |
+| `download_data.py` | Download and verify all datasets (`--only`, `--verify-only`, `--no-audio`). A download whose checksum differs from the pinned one is rejected. `--verify-only` checks pinned checksums and compares extracted files byte for byte with their archives, so the archives must be kept | |
 | `lexicon_baselines.py` | AFINN, VADER, NRC-VAD on MERGE; exposes `score_text(text)` | `merge_<variant>_lexicon_scores.csv`, `_lexicon_eval.csv` |
 | `llm_vad.py` | LLM ratings of MERGE; exposes `rate(client, model, effort, lyrics, system)`; `--limit`, `--tag`, `--prompt v1\|v2` | `llm/complete_<model>[_tag].jsonl` |
 | `compare_llm_lexicons.py` | Joins lexicon and LLM scores, evaluates against MERGE | `merge_complete_all_scores.csv`, `merge_complete_llm_vs_lexicons.csv` |
@@ -156,6 +158,77 @@ reports mean out-of-fold R² over the 20 shuffles and paired gains from adding l
   metric checks. Variation across shuffles is sensitivity to fold assignment, not independent
   uncertainty. Complete-case cohorts are shared across models; identities are not predictors.
 
+**Open-weight Qwen models: probes, attribution, and SiTunes prediction (exploratory, 2026-12-12)**
+
+Frozen Qwen2.5-0.5B-Instruct and Qwen3-8B from the local Hugging Face cache; lyrics given without a
+prompt, cut at 1024 tokens, mean-pooled hidden states. Specification and discussion are in the local
+collaboration logs (CL-022 onward). Review status: OpenAI Codex independently reviewed the code and
+re-derived the cached-feature results (probe selection, all SiTunes rows of the 0.5B model, bootstrap,
+fold separation, attribution arithmetic) and spot-checked a few songs on the live models; it did not
+repeat the full GPU embedding extraction or deletion experiments. An earlier re-derivation check by a
+second Claude session in the Codex role (ROLE-001, REVIEW-QWEN-001) is not an independent review.
+Verification details are in the local logs.
+
+MERGE, artist-grouped 5-fold CV (identical lyrics share a group), pooled out-of-fold Pearson r:
+
+| Method | Valence | Arousal |
+|---|---|---|
+| Lexicon features + Ridge | 0.585 | 0.339 |
+| Qwen2.5-0.5B asked directly (same prompt as GPT-5.5) | 0.114 | 0.150 |
+| Qwen2.5-0.5B linear probe, layer chosen in fold | 0.729 | 0.596 |
+| Qwen3-8B asked directly | 0.730 | 0.496 |
+| Qwen3-8B linear probe | 0.775 | 0.620 |
+| GPT-5.5 asked directly | 0.789 | 0.623 |
+| GPT-5.5 V/A/D + Ridge | 0.789 | 0.644 |
+
+- A linear readout trained on MERGE agrees with MERGE better than the same model's own zero-shot
+  rating, by a wide margin for the 0.5B model (0.73 vs 0.11). The probe is trained on the labels and the
+  prompted rating is not, and the 0.5B replies use only 7-8 distinct values, so part of that gap is an
+  output-format failure and not hidden knowledge.
+- Line attribution is an exact decomposition of the mean-pooled probe. Deletion test on 300 held-out
+  songs with recomputed representations: deleting the most positive 20% of lines lowers the prediction
+  in 96-98% of songs and deleting the most negative raises it in 84-92%. In a causal model the tokens
+  before the first deleted line keep the same hidden state, so part of this agreement is built in. The
+  informative numbers are the recomputed change relative to what the decomposition predicts: 1.21 and
+  0.88 (0.5B valence, positive / negative lines), 1.33 and 0.93 (0.5B arousal), 1.07 and 0.73 (8B
+  valence), 1.18 and 0.85 (8B arousal), while matched random deletions alone shift valence by about
+  -0.014. The results are consistent with the decomposition, with context changing the size by up to
+  about a third; per-song correlation between predicted and recomputed change is 0.46-0.64.
+- Invented negation pairs: Qwen probes 24/24 in the expected direction, VADER 23/24, NRC-VAD 12/24,
+  AFINN 0/24. The 12 hand-written context pairs are a weak test (NRC-VAD scores 11/12).
+- MERGE labels are editorial tags for the whole song, so probes measure agreement with whole-song
+  editorial emotion, not lyric-only emotion.
+
+SiTunes, gain in held-out-song R² over F1 (mood before + audio), Ridge alpha=1, mean over 20 shuffles,
+with a two-way (listener and song) cluster bootstrap 97.5% interval on seed 0:
+
+| Features added | Valence | Arousal |
+|---|---|---|
+| 0.5B probe valence + arousal | +0.0046 [-0.012, +0.021] | -0.0030 [-0.008, +0.003] |
+| 0.5B, 8 in-fold PCs | +0.0083 [-0.023, +0.034] | -0.0058 [-0.019, +0.008] |
+| 8B probe valence + arousal | -0.0006 [-0.015, +0.014] | -0.0032 [-0.009, +0.002] |
+| 8B, 8 in-fold PCs | +0.0098 [-0.024, +0.043] | -0.0081 [-0.022, +0.005] |
+
+- The pre-set gate (gain >= 0.01 and interval excluding zero) is not passed by any recipe, so no
+  SiTunes model is interpreted. The negative control (features moved to other songs) behaved as
+  expected for arousal and was not clean for valence (p from 0.005 to 0.02 in three of the four held-out-song rows); with 16
+  uncorrected tests of 200 permutations each, and a permutation that also breaks the link between lyric
+  features and audio, no inference is drawn from it. The bootstrap resamples fixed out-of-fold
+  predictions: it reflects which listeners and songs are scored, not refitting variability, and the
+  two-way weight product is conservative. 13 MERGE titles match a SiTunes title under a different
+  artist and were not excluded from probe training. Not run: the exploratory binary "calmer and not less pleasant".
+- Commands (model steps need torch + transformers and a GPU; see `requirements-qwen.txt`):
+  `python src/qwen_embed.py --model qwen25-0.5b`,
+  `python src/qwen_embed.py --model qwen3-8b --layer-step 3 --batch-size 4`,
+  `python src/qwen_probe.py`, `python src/situnes_qwen_predict.py`,
+  `python src/qwen_zero_shot.py --model <m>`, `python src/qwen_attribution.py --model <m>` then the same
+  with `--lexicon` in an environment that has afinn and vaderSentiment. `python tests/test_qwen.py`
+  runs six model-free checks. Embedding caches live in the git-ignored `data/qwen/`. The 8B model runs
+  in bfloat16 with right-padded batches (the 0.5B model in float32). With the original batch size 4, an
+  eight-song 8B check reproduced cached states exactly. Changing to batch size 8 changed raw states by
+  about 1% overall and the checked fold-probe predictions by at most 0.0017 on the 0-1 label scale; fix
+  batch size/order for reproducibility.
+
 **Overall reading:** the LLM agrees much better with MERGE's editorial emotion labels,
 but lyric emotion is only weakly linked to what listeners feel. The user study
 should measure calmness directly and control for the music's energy.
@@ -186,7 +259,8 @@ should measure calmness directly and control for the music's energy.
 - The offline benchmark uses existing LLM ratings in a small regressor against mood-before
   plus audio valence/energy, holding out songs and listeners separately. These are separate
   generalisation tests, not simultaneous unseen-song-and-listener or temporal validation.
-- Still undecided: embeddings, zero-shot mood prediction, or fine-tuning on MERGE plus other data.
+- Embeddings and zero-shot rating from open-weight models have now been explored (Qwen section above)
+  without a SiTunes gain. Still undecided: fine-tuning on MERGE plus other data.
   This collaboration round uses no new datasets or paid API calls. SiTunes alone is too small to
   justify LLM fine-tuning. The user study and wider research project are not complete.
 - Candidate extra datasets, none downloaded: DEAP (40 music videos, 32 listeners, felt
