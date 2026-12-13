@@ -260,7 +260,7 @@ should measure calmness directly and control for the music's energy.
   plus audio valence/energy, holding out songs and listeners separately. These are separate
   generalisation tests, not simultaneous unseen-song-and-listener or temporal validation.
 - Embeddings and zero-shot rating from open-weight models have now been explored (Qwen section above)
-  without a SiTunes gain. Still undecided: fine-tuning on MERGE plus other data.
+  without passing the pre-set SiTunes prediction gate. Still undecided: fine-tuning on MERGE plus other data.
   This collaboration round uses no new datasets or paid API calls. SiTunes alone is too small to
   justify LLM fine-tuning. The user study and wider research project are not complete.
 - Candidate extra datasets, none downloaded: DEAP (40 music videos, 32 listeners, felt
